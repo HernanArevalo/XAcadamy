@@ -1,0 +1,21 @@
+<div>
+  <h1>Bienvenidos</h1>
+  <h3>Haga su reserva...</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of courts">
+        <td>{{ c.court_id }}</td>
+        <td>{{ c.court_name }}</td>
+        <td>{{ c.court_price }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
