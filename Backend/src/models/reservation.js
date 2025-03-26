@@ -1,6 +1,6 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
-const Court = require("../models/court.model");
+const Court = require("../models/court");
 
 const Reservation = sequelize.define(
   "Reservation",

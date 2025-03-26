@@ -7,6 +7,10 @@
 
 ## Ejecutar la migracion de tablas
 
-Para migrar tablas en necesario ejecutar el archivo `migration.js` ubicado en `src/config/migration.js` con el siguiente comando:
+- `npx sequelize-cli migration:generate --name <nombre>` : Comando para generar migracion
 
-- `node src/config/migration.js`
+- `npx sequelize-cli seed:generate --name <nombre>` : Comando para generar seeder
+
+- `npx sequelize-cli db:migrate` : Comando para ejecutar migracion
+
+- `npx sequelize-cli db:seed:all` : comando para ejecutar seeder

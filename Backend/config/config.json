@@ -5,6 +5,7 @@
     "database": "padelapp-dev",
     "host": "ep-white-glitter-a5skwuhf-pooler.us-east-2.aws.neon.tech",
     "dialect": "postgres",
+    "ssl": true,
     "dialectOptions": {
       "ssl": {
         "require": true,
@@ -13,29 +14,17 @@
     }
   },
   "test": {
-    "username": "your_postgres_username",
-    "password": "your_postgres_password",
-    "database": "your_test_database_name",
+    "username": "root",
+    "password": null,
+    "database": "database_test",
     "host": "127.0.0.1",
-    "dialect": "postgres",
-    "dialectOptions": {
-      "ssl": {
-        "require": true,
-        "rejectUnauthorized": false
-      }
-    }
+    "dialect": "mysql"
   },
   "production": {
-    "username": "your_postgres_username",
-    "password": "your_postgres_password",
-    "database": "your_production_database_name",
+    "username": "root",
+    "password": null,
+    "database": "database_production",
     "host": "127.0.0.1",
-    "dialect": "postgres",
-    "dialectOptions": {
-      "ssl": {
-        "require": true,
-        "rejectUnauthorized": false
-      }
-    }
+    "dialect": "mysql"
   }
 }

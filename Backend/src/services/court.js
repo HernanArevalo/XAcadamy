@@ -1,8 +1,8 @@
-const courtProvider = require("../providers/court.provider");
+const courtProvider = require("../providers/court");
 
 const createNewCourt = async (court) => {
   //court exist?
-  const courtExist = await courtProvider.findCourtByName(court.court_name);
+  const courtExist = await courtProvider.findCourtByName(court.name);
   if (courtExist) {
     throw { status: 400, message: "Court already exists" };
   }

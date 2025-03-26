@@ -3,7 +3,7 @@ require("dotenv").config();
 const bodyParser = require("body-parser");
 const cors = require("cors");
 const sequelize = require("./src/config/database");
-const courtRouter = require("./src/routes/court.route");
+const courtRouter = require("./src/routes/court");
 
 const app = express();
 

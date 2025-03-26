@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const courtController = require("../controllers/court.controller");
+const courtController = require("../controllers/court");
 const { body } = require("express-validator");
 
 router.post(
