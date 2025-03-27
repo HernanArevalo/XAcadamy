@@ -14,7 +14,7 @@ const Reservation = sequelize.define(
       type: DataTypes.DATE,
       allowNull: false,
     },
-    Court_id: {
+    court_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
@@ -30,9 +30,11 @@ const Reservation = sequelize.define(
   }
 );
 
-Reservation.belongsTo(Court, {
-  foreignKey: "Court_id",
-  as: "court",
-});
+Reservation.associate = (models) => {
+  Reservation.belongsTo(models.Court, {
+    foreignKey: "court_id",
+    as: "Court",
+  });
+};
 
 module.exports = Reservation;

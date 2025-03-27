@@ -3,15 +3,15 @@ module.exports = {
     await queryInterface.bulkInsert("Reservations", [
       {
         date: new Date("2025-03-01T14:00:00"),
-        Court_id: 1,
+        court_id: 1,
       },
       {
         date: new Date("2025-03-01T16:00:00"),
-        Court_id: 2,
+        court_id: 2,
       },
       {
         date: new Date("2025-03-02T10:00:00"),
-        Court_id: 3,
+        court_id: 3,
       },
     ]);
   },

@@ -1,5 +1,6 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
+const Reservation = require("../models/reservation");
 
 const Court = sequelize.define(
   "Court",
@@ -22,5 +23,12 @@ const Court = sequelize.define(
     timestamps: false,
   }
 );
+
+Court.associate = (models) => {
+  Court.hasMany(models.Reservation, {
+    foreignKey: "court_id",
+    as: "Reservation",
+  });
+};
 
 module.exports = Court;

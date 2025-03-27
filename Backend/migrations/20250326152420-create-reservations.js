@@ -13,7 +13,7 @@ module.exports = {
         type: Sequelize.DATE,
         allowNull: false,
       },
-      Court_id: {
+      court_id: {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
