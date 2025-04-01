@@ -10,19 +10,23 @@
 }
 
 .contenedor-principal{
-  color: rgb(250, 250, 250);
+  color: #ffffff;
   margin: 60px;
+  border-radius: 50px;
+  /*background-color: rgba(112, 176, 201, 0.377);*/
 }
 
 .reserva-cancha{
   display: flex;
   justify-content: space-around;
+  margin-top: 50px;
 }
 
 .reserva-detalle{
   display: flex;
   justify-content: space-around;
   margin-top: 50px;
+  margin-bottom: 50px;
 }
 
 .subtitulo{
@@ -52,4 +56,11 @@ mat-form-field mat-select {
 
 mat-form-field mat-option {
   font-size: 25px !important;
+}
+
+button{
+  color: black !important;
+  background-color: #bff36c !important;
+  font-size: 30px;
+  height: 70px;
 }

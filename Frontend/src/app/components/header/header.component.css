@@ -4,7 +4,7 @@
   justify-content: space-between;
   height: 150px;
   padding: 0 40px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  /*box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);*/
 }
 
 .logo {
@@ -47,25 +47,29 @@
 }
 
 ::ng-deep .menu-material {
-  background-color: #beeb9f !important;
-  padding: 20px;
+  padding: 10px;
+  background-color: rgb(194, 223, 90) !important;
 }
 
-::ng-deep .boton-menu-material {
-  background-color: #beeb9f !important;
-  font-size: 50px;
+.boton-menu{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  width: 80px;
+  background-color: rgb(194, 223, 90);
+  filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.8));
+}
+
+.icono-menu{
+  color: #000000;
 }
 
 
-/* Efecto hover en los items */
-::ng-deep .menu-material  .mat-menu-item:hover {
-  background-color: rgba(75, 150, 75, 0.2) !important;
-  color: #4CAF50 !important;
-  transform: translateY(-3px);
+.detalle-menu{
+  font-size: 20px;
 }
 
-/* Efecto para items deshabilitados */
-::ng-deep .menu-material .mat-menu-item[disabled] {
-  color: rgba(255, 255, 255, 0.5) !important;
-  cursor: not-allowed;
-}
+
+
+

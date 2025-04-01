@@ -1,15 +1,25 @@
 import { Routes } from '@angular/router';
-import { CourtComponent } from './views/court/court.component';
+import { CourtComponent } from './views/reserva/reserva.component';
+import { LoginComponent } from './views/login/login.component';
+import { RegisterComponent } from './views/register/register.component';
 
 export const routes: Routes = [
 
   {
-    path: 'court',
+    path: 'login',
+    component: LoginComponent
+  },
+  {
+    path: 'register',
+    component: RegisterComponent
+  },
+  {
+    path: 'reserva',
     component: CourtComponent
   },
   {
     path:'',
-    redirectTo:'court',
+    redirectTo:'reserva',
     pathMatch:'full'
   },
   {

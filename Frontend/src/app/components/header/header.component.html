@@ -5,21 +5,21 @@
   </div>
 
   <div class="menu">
-    <button mat-icon-button [matMenuTriggerFor]="menu">
-      <mat-icon>menu</mat-icon>
+    <button mat-icon-button [matMenuTriggerFor]="menu" class="boton-menu">  <!-- agregar *ngIf="usuarioLogueado" cuando tengamos la funcionalidad-->
+      <mat-icon class="icono-menu">menu</mat-icon>
     </button>
     <mat-menu #menu="matMenu" class="menu-material">
       <button mat-menu-item class="boton-menu-material">
         <mat-icon>person</mat-icon>
-        <span>Mis Datos</span>
+        <span class="detalle-menu">Perfil</span>
       </button>
       <button mat-menu-item disabled class="boton-menu-material">
         <mat-icon>event</mat-icon>
-        <span>Mis Turnos</span>
+        <span class="detalle-menu">Mis Turnos</span>
       </button>
       <button mat-menu-item class="boton-menu-material">
         <mat-icon>logout</mat-icon>
-        <span>Cerrar Sesión</span>
+        <span class="detalle-menu">Cerrar Sesión</span>
       </button>
     </mat-menu>
   </div>
