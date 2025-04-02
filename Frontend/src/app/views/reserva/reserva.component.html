@@ -1,0 +1,52 @@
+<div>
+  <img src="canchasFondo.jpg" alt="canchasFondo" class="imagen-fondo">
+
+  <div class="contenedor-principal">
+
+    <div class="fondo">
+
+
+
+    <h1 class="subtitulo">Bienvenido, haga su reserva...</h1>
+
+    <div class="reserva-cancha">
+      <div>
+        <mat-form-field>
+          <mat-label *ngIf="!canchaSeleccionada">Seleccione una cancha...</mat-label>
+          <mat-select [(value)]="canchaSeleccionada">
+            <mat-option *ngFor="let c of courts" [value]="c.court_id">
+              {{ c.court_name }} - ${{ c.court_price }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="reserva-detalle" *ngIf="canchaSeleccionada">
+      <div>
+        <mat-form-field>
+          <mat-label *ngIf="!fechaSeleccionada">Elija la fecha de la reserva...</mat-label>
+          <input matInput [matDatepicker]="picker" [(ngModel)]="fechaSeleccionada" />   <!--Formatear fecha ¿?-->
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field>
+          <mat-label *ngIf="!horarioSeleccionado">Seleccione un horario disponible...</mat-label>
+          <mat-select [(value)]="horarioSeleccionado">
+            <mat-option *ngFor="let c of courts" [value]="c.court_id">
+              {{ c.court_name }} - ${{ c.court_price }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="reserva-cancha" *ngIf="canchaSeleccionada!= null && fechaSeleccionada != null && horarioSeleccionado != null">
+      <button mat-raised-button class="boton-base">RESERVAR</button>
+    </div>
+
+  </div>
+
+  </div>
+</div>

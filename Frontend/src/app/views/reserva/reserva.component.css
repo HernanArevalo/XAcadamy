@@ -1,0 +1,66 @@
+.imagen-fondo {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  opacity: 0.8;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.contenedor-principal{
+  color: #ffffff;
+  margin: 60px;
+  border-radius: 50px;
+  /*background-color: rgba(112, 176, 201, 0.377);*/
+}
+
+.reserva-cancha{
+  display: flex;
+  justify-content: space-around;
+  margin-top: 50px;
+}
+
+.reserva-detalle{
+  display: flex;
+  justify-content: space-around;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.subtitulo{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 60px;
+  text-align: center;
+  border-radius: 50px;
+  backdrop-filter: blur(3px);
+  text-shadow: 2px 2px 50px rgba(0, 0, 0, 0.9), 0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+mat-form-field {
+  width: 500px;
+}
+
+mat-form-field input {
+  font-size: 25px !important;
+}
+
+mat-form-field mat-label {
+  font-size: 25px !important;
+}
+
+mat-form-field mat-select {
+  font-size: 25px !important;
+}
+
+mat-form-field mat-option {
+  font-size: 25px !important;
+}
+
+button{
+  color: black !important;
+  background-color: #bff36c !important;
+  font-size: 30px;
+  height: 70px;
+}

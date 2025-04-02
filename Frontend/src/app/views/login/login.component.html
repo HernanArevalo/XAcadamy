@@ -1,0 +1,21 @@
+<div>
+  <img src="canchasFondo.jpg" alt="canchasFondo" class="imagen-fondo">
+
+  <div class="contenedor-principal">
+
+    <div class="formulario">
+      <form #loginForm="ngForm" (ngSubmit)="submitForm(loginForm)">
+        <h6 class="">Inicie sesión para ingresar...</h6>
+          <div>
+              <input matInput placeholder="Usuario">
+          </div>
+          <div>
+              <input matInput type="password" placeholder="Contraseña">
+          </div>
+          <button mat-raised-button class="boton-base" type="submit" [disabled]="loginForm.invalid">INGRESAR</button>
+          <p class="registrate" (click)="irRegistrar()">No tienes usuario ? - REGISTRATE</p>
+      </form>
+  </div>
+
+  </div>
+</div>

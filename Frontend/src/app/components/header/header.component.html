@@ -1,0 +1,26 @@
+<header class="header">
+  <div class="logo-titulo">
+    <img src="pelotaMax.png" alt="Logo" class="logo">
+    <h1 class="titulo">Padel App</h1>
+  </div>
+
+  <div class="menu">
+    <button mat-icon-button [matMenuTriggerFor]="menu" class="boton-menu">  <!-- agregar *ngIf="usuarioLogueado" cuando tengamos la funcionalidad-->
+      <mat-icon class="icono-menu">menu</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu" class="menu-material">
+      <button mat-menu-item class="boton-menu-material">
+        <mat-icon>person</mat-icon>
+        <span class="detalle-menu">Perfil</span>
+      </button>
+      <button mat-menu-item disabled class="boton-menu-material">
+        <mat-icon>event</mat-icon>
+        <span class="detalle-menu">Mis Turnos</span>
+      </button>
+      <button mat-menu-item class="boton-menu-material">
+        <mat-icon>logout</mat-icon>
+        <span class="detalle-menu">Cerrar Sesión</span>
+      </button>
+    </mat-menu>
+  </div>
+</header>
