@@ -1,7 +1,7 @@
 "use strict";
 
 module.exports = {
-  up: async (queryInterface, Sequelize) => {
+  async up(queryInterface, Sequelize) {
     await queryInterface.createTable("Courts", {
       id: {
         type: Sequelize.INTEGER,
@@ -17,10 +17,19 @@ module.exports = {
         type: Sequelize.FLOAT,
         allowNull: false,
       },
+      club_id: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Clubs",
+          key: "id",
+        },
+        onDelete: "CASCADE",
+      },
     });
   },
 
-  down: async (queryInterface, Sequelize) => {
+  async down(queryInterface) {
     await queryInterface.dropTable("Courts");
   },
 };

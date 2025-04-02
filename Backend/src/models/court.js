@@ -1,6 +1,7 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
 const Reservation = require("../models/reservation");
+const Club = require("./club");
 
 const Court = sequelize.define(
   "Court",
@@ -18,17 +19,21 @@ const Court = sequelize.define(
       type: DataTypes.FLOAT,
       allowNull: false,
     },
+    club_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: Club,
+        key: "id",
+      },
+    },
   },
   {
     timestamps: false,
   }
 );
 
-Court.associate = (models) => {
-  Court.hasMany(models.Reservation, {
-    foreignKey: "court_id",
-    as: "Reservation",
-  });
-};
+//relations
+// Court.belongsTo(Club, { foreignKey: "club_id", onDelete: "CASCADE" });
 
 module.exports = Court;

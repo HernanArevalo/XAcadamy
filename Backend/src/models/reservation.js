@@ -1,6 +1,9 @@
+// models/Reservation.js
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
-const Court = require("../models/court");
+const User = require("./user");
+const Court = require("./court");
+const Club = require("./club");
 
 const Reservation = sequelize.define(
   "Reservation",
@@ -10,31 +13,30 @@ const Reservation = sequelize.define(
       autoIncrement: true,
       primaryKey: true,
     },
-    date: {
-      type: DataTypes.DATE,
+    day: {
+      type: DataTypes.DATEONLY,
       allowNull: false,
+    },
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: User, key: "id" },
     },
     court_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: {
-        model: Court,
-        key: "id",
-      },
-      onUpdate: "CASCADE",
-      onDelete: "CASCADE",
+      references: { model: Court, key: "id" },
+    },
+    club_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: Club, key: "id" },
     },
   },
-  {
-    timestamps: false,
-  }
+  { tableName: "reservations", timestamps: false }
 );
 
-Reservation.associate = (models) => {
-  Reservation.belongsTo(models.Court, {
-    foreignKey: "court_id",
-    as: "Court",
-  });
-};
+// Reservation.belongsTo(User, { foreignKey: "user_id", onDelete: "CASCADE" });
+// Reservation.belongsTo(Court, { foreignKey: "court_id", onDelete: "CASCADE" });
 
 module.exports = Reservation;

@@ -1,7 +1,7 @@
 "use strict";
 
 module.exports = {
-  up: async (queryInterface, Sequelize) => {
+  async up(queryInterface, Sequelize) {
     await queryInterface.createTable("Reservations", {
       id: {
         type: Sequelize.INTEGER,
@@ -9,9 +9,18 @@ module.exports = {
         primaryKey: true,
         allowNull: false,
       },
-      date: {
-        type: Sequelize.DATE,
+      day: {
+        type: Sequelize.DATEONLY,
         allowNull: false,
+      },
+      user_id: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Users",
+          key: "id",
+        },
+        onDelete: "CASCADE",
       },
       court_id: {
         type: Sequelize.INTEGER,
@@ -20,13 +29,21 @@ module.exports = {
           model: "Courts",
           key: "id",
         },
-        onUpdate: "CASCADE",
+        onDelete: "CASCADE",
+      },
+      club_id: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Clubs",
+          key: "id",
+        },
         onDelete: "CASCADE",
       },
     });
   },
 
-  down: async (queryInterface, Sequelize) => {
+  async down(queryInterface) {
     await queryInterface.dropTable("Reservations");
   },
 };
