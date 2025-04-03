@@ -13,6 +13,15 @@ module.exports = {
         type: Sequelize.DATEONLY,
         allowNull: false,
       },
+      schedule_id: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Schedules",
+          key: "id",
+        },
+        onDelete: "CASCADE",
+      },
       user_id: {
         type: Sequelize.INTEGER,
         allowNull: false,

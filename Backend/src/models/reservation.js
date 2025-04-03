@@ -4,6 +4,7 @@ const sequelize = require("../config/database");
 const User = require("./user");
 const Court = require("./court");
 const Club = require("./club");
+const Schedule = require("./schedule");
 
 const Reservation = sequelize.define(
   "Reservation",
@@ -16,6 +17,14 @@ const Reservation = sequelize.define(
     day: {
       type: DataTypes.DATEONLY,
       allowNull: false,
+    },
+    schedule_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: Schedule,
+        key: "id",
+      },
     },
     user_id: {
       type: DataTypes.INTEGER,
