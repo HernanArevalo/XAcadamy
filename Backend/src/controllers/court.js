@@ -1,5 +1,5 @@
 const { validationResult } = require("express-validator");
-const courtService = require("../services/court.service");
+const courtService = require("../services/court");
 
 const createCourt = async (req, res) => {
   try {
@@ -15,8 +15,8 @@ const createCourt = async (req, res) => {
 
     const { court_name, court_price } = req.body;
     const court = {
-      court_name,
-      court_price,
+      name: court_name,
+      price: court_price,
     };
     const newCourt = await courtService.createNewCourt(court);
     return res

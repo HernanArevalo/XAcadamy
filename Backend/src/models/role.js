@@ -1,23 +1,16 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
+const User = require("./user");
 
-const User = sequelize.define(
-  "User",
+const Role = sequelize.define(
+  "Role",
   {
-    usr_id: {
+    id: {
       type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
     },
-    usr_firstname: {
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    usr_lastname: {
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    usr_email: {
+    name: {
       type: DataTypes.STRING,
       allowNull: false,
     },
@@ -27,4 +20,6 @@ const User = sequelize.define(
   }
 );
 
-module.exports = User;
+// Role.hasMany(User, { foreignKey: "role_id", onDelete: "CASCADE" });
+
+module.exports = Role;

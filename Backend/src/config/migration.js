@@ -2,8 +2,8 @@ require("dotenv").config();
 const sequelize = require("../config/database");
 
 //agregar las tablas
-const User = require("../models/user.model");
 const Court = require("../models/court.model");
+const Reservation = require("../models/reservation.model");
 
 //sincronizar tabla en Neon
 async function syncDB() {
