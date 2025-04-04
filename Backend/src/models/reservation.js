@@ -21,25 +21,18 @@ const Reservation = sequelize.define(
     schedule_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: {
-        model: Schedule,
-        key: "id",
-      },
     },
     user_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: { model: User, key: "id" },
     },
     court_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: { model: Court, key: "id" },
     },
     club_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: { model: Club, key: "id" },
     },
   },
   { tableName: "reservations", timestamps: false }
