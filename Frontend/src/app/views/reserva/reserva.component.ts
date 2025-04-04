@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Court } from '../../core/model/court';
-import { CourtService } from '../../core/services/court.service';
+import { CourtService } from '../../core/services/court/court.service';
 import { CommonModule } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';

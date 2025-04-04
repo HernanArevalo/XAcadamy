@@ -1,6 +1,6 @@
 
 import { Injectable } from '@angular/core';
-import { Court } from '../model/court';
+import { Court } from '../../model/court';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 

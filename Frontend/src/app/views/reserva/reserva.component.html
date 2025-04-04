@@ -14,8 +14,8 @@
         <mat-form-field>
           <mat-label *ngIf="!canchaSeleccionada">Seleccione una cancha...</mat-label>
           <mat-select [(value)]="canchaSeleccionada">
-            <mat-option *ngFor="let c of courts" [value]="c.court_id">
-              {{ c.court_name }} - ${{ c.court_price }}
+            <mat-option *ngFor="let c of courts" [value]="c.id">
+              {{ c.name }} - ${{ c.price }}
             </mat-option>
           </mat-select>
         </mat-form-field>
@@ -34,8 +34,8 @@
         <mat-form-field>
           <mat-label *ngIf="!horarioSeleccionado">Seleccione un horario disponible...</mat-label>
           <mat-select [(value)]="horarioSeleccionado">
-            <mat-option *ngFor="let c of courts" [value]="c.court_id">
-              {{ c.court_name }} - ${{ c.court_price }}
+            <mat-option *ngFor="let c of courts" [value]="c.id">
+              {{ c.name }} - ${{ c.price }}
             </mat-option>
           </mat-select>
         </mat-form-field>

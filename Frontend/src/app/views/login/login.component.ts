@@ -4,6 +4,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { AuthService } from '../../core/services/auth/auth.service';
 
 
 @Component({
@@ -20,7 +21,7 @@ export class LoginComponent {
 
   constructor(
     private router : Router,
-    //private authService : AuthService
+    private authService : AuthService
   ){}
 
   submitForm(form: NgForm) {
