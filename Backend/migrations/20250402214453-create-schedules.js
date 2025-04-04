@@ -10,11 +10,11 @@ module.exports = {
         allowNull: false,
       },
       slot_start: {
-        type: Sequelize.DATE,
+        type: Sequelize.TIME,
         allowNull: false,
       },
       slot_end: {
-        type: Sequelize.DATE,
+        type: Sequelize.TIME,
         allowNull: false,
       },
       club_id: {
