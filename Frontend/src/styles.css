@@ -4,8 +4,8 @@
   --green: #002521;
   --orange: #f08c28;
   --blue: #4aa5bd;
-  --mdc-theme-primary: #ff5722; /* Naranja */
-  --mdc-theme-secondary: #673ab7; /* Violeta */
+  --mdc-theme-primary: #ff5722;
+  --mdc-theme-secondary: #673ab7;
   --mdc-theme-surface: #ffffff; 
 }
 
@@ -25,8 +25,7 @@ body {
   color: var(--beige);
   font-family: 'Rajdhani', sans-serif;
   font-weight: 400;
-  /* width: 100vw;  🚫 No recomendable */
-  width: 100%; /* ✅ Mejor */
+  width: 100%;
   min-height: 100vh;
   box-sizing: border-box;
 }
