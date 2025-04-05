@@ -1,7 +1,11 @@
 // config database
 const { Sequelize } = require("sequelize");
+const config = require('../config');
 
-const sequelize = new Sequelize(process.env.DATABASE_URL, {
+//console.log("-----Sequelize config---------");    
+//console.log(config.dbUrl);
+
+const sequelize = new Sequelize(config.dbUrl, {
   dialect: "postgres",
   dialectOptions: {
     ssl: { require: true, rejectUnauthorized: false },
