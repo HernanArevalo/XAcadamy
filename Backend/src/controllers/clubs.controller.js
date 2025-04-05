@@ -1,4 +1,4 @@
-var {Club} = require('../models')
+var { Club } = require('../models')
 
 
 const list = async (req, res)=>{ 
