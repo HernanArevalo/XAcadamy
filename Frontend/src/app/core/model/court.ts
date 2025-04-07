@@ -1,5 +1,6 @@
 export interface Court {
-  court_id?:number,
-  court_name:string,
-  court_price:number
+  id?:number,
+  name:string,
+  price:number,
+  club_id:number
 }

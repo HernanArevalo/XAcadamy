@@ -1,8 +1,9 @@
-const { validationResult } = require("express-validator");
-const courtService = require("../services/court.service");
+//const { validationResult } = require("express-validator");
+const courtService = require("../services/court");
 
 const createCourt = async (req, res) => {
   try {
+    /*
     const errors = validationResult(req);
 
     //if error validator contain error
@@ -11,12 +12,12 @@ const createCourt = async (req, res) => {
         message: "Validator error",
         error: errors.array().map((error) => error.msg),
       });
-    }
+    }*/
 
     const { court_name, court_price } = req.body;
     const court = {
-      court_name,
-      court_price,
+      name: court_name,
+      price: court_price,
     };
     const newCourt = await courtService.createNewCourt(court);
     return res

@@ -1,4 +1,4 @@
-const Court = require("../models/court.model");
+const Court = require("../models/court");
 
 const create = async (court) => {
   const newCourt = await Court.create(court);
@@ -6,7 +6,7 @@ const create = async (court) => {
 };
 
 const findCourtByName = async (name) => {
-  const court = await Court.findOne({ where: { court_name: name } });
+  const court = await Court.findOne({ where: { name: name } });
   return court;
 };
 
