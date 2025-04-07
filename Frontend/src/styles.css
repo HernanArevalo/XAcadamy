@@ -1,4 +1,4 @@
-:root{
+:root {
   --beige: #f8faeb;
   --light-green: #778859;
   --green: #002521;
@@ -6,37 +6,37 @@
   --blue: #4aa5bd;
   --mdc-theme-primary: #ff5722;
   --mdc-theme-secondary: #673ab7;
-  --mdc-theme-surface: #ffffff; 
+  --mdc-theme-surface: #ffffff;
 }
 
-.boton-base{
+.boton-base {
   margin: 20px 0;
   width: 100%;
   max-width: 300px;
 }
-*{
+* {
   margin: 0;
 }
+
 body {
   background-color: var(--light-green);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
   color: var(--beige);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: "Rajdhani", sans-serif;
   font-weight: 400;
   width: 100%;
   min-height: 100vh;
   box-sizing: border-box;
 }
 
-
-app-root{
+app-root {
   display: block;
   box-sizing: border-box;
   padding: 20px;
 }
-main{
+main {
   display: flex;
   flex-direction: column;
   row-gap: 0px;
@@ -49,42 +49,38 @@ main{
   box-sizing: border-box;
 }
 
-.title-font{
-  font-family: 'VARUNA', sans-serif;
+.title-font {
+  font-family: "VARUNA", sans-serif;
 }
 
-.rounded{
+.rounded {
   border-radius: 15px;
 }
 
-.bg-l-green{
+.bg-l-green {
   background-color: var(--light-green);
 }
-.text-l-green{
+.text-l-green {
   color: var(--light-green);
 }
-.bg-green{
+.bg-green {
   background-color: var(--green);
 }
-.text-green{
+.text-green {
   color: var(--green);
 }
-.bg-beige{
+.bg-beige {
   background-color: var(--beige);
 }
-.text-beige{
+.text-beige {
   color: var(--beige);
 }
 
 .material-symbols-outlined {
-  font-variation-settings:
-  'FILL' 0,
-  'wght' 400,
-  'GRAD' 0,
-  'opsz' 48
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 48;
 }
 
-.divider{
+.divider {
   height: 1px;
   background-color: var(--beige);
   margin: 30px 0px;
