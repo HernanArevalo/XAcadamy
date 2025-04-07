@@ -1,7 +1,7 @@
 const { DataTypes } = require("sequelize");
-const sequelize = require("../config/database");
+const sequelize = require("../database");
 const Role = require("./role");
-const Club = require("./club");
+
 
 const User = sequelize.define(
   "User",

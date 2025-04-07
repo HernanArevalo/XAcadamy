@@ -1,5 +1,5 @@
 const { Sequelize } = require("sequelize");
-const sequelize = require("../config/database");
+// sequelize = require("../database");
 
 const User = require("./user");
 const Role = require("./role");
@@ -26,7 +26,7 @@ Reservation.belongsTo(Court, { foreignKey: "court_id", onDelete: "CASCADE" });
 Reservation.belongsTo(Club, { foreignKey: "club_id", onDelete: "CASCADE" });
 
 module.exports = {
-  sequelize,
+  
   User,
   Role,
   Club,

@@ -1,26 +1,29 @@
 <header class="header">
   <div class="logo-titulo">
-    <img src="pelotaMax.png" alt="Logo" class="logo">
-    <h1 class="titulo">Padel App</h1>
+    <span class="material-symbols-outlined logo-icon">sports_baseball </span>
+    <h1 class="title-font titulo text-beige">smash</h1>
   </div>
 
-  <div class="menu">
-    <button mat-icon-button [matMenuTriggerFor]="menu" class="boton-menu">  <!-- agregar *ngIf="usuarioLogueado" cuando tengamos la funcionalidad-->
+  <div class="dropdown">
+    <input type="checkbox" id="dropdown-toggle" hidden />
+
+    <label for="dropdown-toggle" class="boton-menu">
       <mat-icon class="icono-menu">menu</mat-icon>
-    </button>
-    <mat-menu #menu="matMenu" class="menu-material">
-      <button mat-menu-item class="boton-menu-material">
+    </label>
+
+    <nav class="dropdown-content" aria-label="submenu">
+      <a href="#" class="boton-menu-material">
         <mat-icon>person</mat-icon>
         <span class="detalle-menu">Perfil</span>
-      </button>
-      <button mat-menu-item disabled class="boton-menu-material">
+      </a>
+      <a href="#" class="boton-menu-material" disabled>
         <mat-icon>event</mat-icon>
         <span class="detalle-menu">Mis Turnos</span>
-      </button>
-      <button mat-menu-item class="boton-menu-material">
+      </a>
+      <a href="#" class="boton-menu-material">
         <mat-icon>logout</mat-icon>
         <span class="detalle-menu">Cerrar Sesión</span>
-      </button>
-    </mat-menu>
+      </a>
+    </nav>
   </div>
 </header>
