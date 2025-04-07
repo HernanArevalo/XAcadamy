@@ -9,6 +9,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
+import { ClubService } from '../../core/services/club/club.service';
+import { Club } from '../../core/model/club';
 
 @Component({
   selector: 'app-reserva',
@@ -18,19 +20,34 @@ import { MatButtonModule } from '@angular/material/button';
   styleUrl: './reserva.component.css'
 })
 
-export class CourtComponent implements OnInit {
+export class ReservaComponent implements OnInit {
 
+  clubs : Club[] = [];
   courts: Court[] = [];
   horarios: [] = [];  //luego traer los horarios de la bdd
 
+  clubSeleccionado: number | null = null;
+  canchaSeleccionada: number | null = null;
   fechaSeleccionada: Date | null = null;
   horarioSeleccionado: string | null = null;
-  canchaSeleccionada: number | null = null;
 
-  constructor( private courtService: CourtService ) {}
+
+  constructor( private courtService: CourtService, private clubService: ClubService ) {}
 
   ngOnInit() {
+    this.getClubs();
     this.getCourts();
+  }
+
+  getClubs() {
+    this.clubService.getClubs().subscribe({
+      next: (response: any) => {
+        this.clubs = response.items;
+      },
+      error: (error) => {
+        console.error("Error cargando clubes:", error);
+      }
+    });
   }
 
   getCourts() {
@@ -43,6 +60,5 @@ export class CourtComponent implements OnInit {
       }
     });
   }
-
 
 }

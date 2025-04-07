@@ -3,7 +3,7 @@ import { AuthService } from './auth.service';
 import { inject } from '@angular/core';
 
 export const authGuard: CanActivateFn = (route, state) => {
-  
+
   const authService = inject(AuthService);
   const router = inject(Router);
 
@@ -11,7 +11,7 @@ export const authGuard: CanActivateFn = (route, state) => {
     console.log("AUTENTICADO");
     return true;
   } else {
-    router.navigate(['/login']);
+    router.navigate(['/session']);
     console.log("NO AUTENTICADO");
     return false;
   }

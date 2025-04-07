@@ -16,20 +16,28 @@ import { AuthService } from '../../core/services/auth/auth.service';
 })
 export class LoginComponent {
 
-  username : string = '';
-  password : string = '';
+  username : string = "alice@gmail.com";
+  password : string = "secret";
+  message="";
+
+  error=true;
 
   constructor(
     private router : Router,
     private authService : AuthService
   ){}
 
-  submitForm(form: NgForm) {
-    if(form.valid)
+  async submitForm(form: NgForm) {
+    if(form.valid){
+      let res = await this.authService.loginUser(this.username,this.password);  //pasar los datos del formulario
 
-      //Validar el logueo y abrir la sesión
-
-      this.router.navigate(['/reserva'])
+      if (res.status == 200) {
+       this.error=false;
+       this.message = 'Login Exitoso!';
+       setTimeout(()=>{ this.router.navigate(['/reserva'])}, 300);
+       }else
+        this.message = 'Error al intentar loguearse.';
+    }
   }
 
   irRegistrar() {

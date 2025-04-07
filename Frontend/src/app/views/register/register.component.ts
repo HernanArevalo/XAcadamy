@@ -25,10 +25,10 @@ export class RegisterComponent {
 
       //Validar datos e ir al loguin
 
-      this.router.navigate(['/login'])
+      this.router.navigate(['/session'])
   }
 
   irLogin() {
-    this.router.navigate(['/login']);  //Crear registro
+    this.router.navigate(['/session']);  
   }
 }

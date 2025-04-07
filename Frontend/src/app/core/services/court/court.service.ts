@@ -11,7 +11,7 @@ import { HttpClient } from '@angular/common/http';
 
 export class CourtService {
 
-  private apiUrl = 'http://localhost:3000/court/all';
+  private apiUrl = 'http://localhost:3000/courts';
 
   constructor(private httpClient: HttpClient) { }
 

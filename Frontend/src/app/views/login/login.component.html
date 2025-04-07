@@ -7,12 +7,13 @@
       <form #loginForm="ngForm" (ngSubmit)="submitForm(loginForm)">
         <h6 class="">Inicie sesión para ingresar...</h6>
           <div>
-              <input matInput placeholder="Usuario">
+              <input matInput id="username" name="username" placeholder="Usuario" [(ngModel)]="username" required>
           </div>
           <div>
-              <input matInput type="password" placeholder="Contraseña">
+              <input matInput id="password" name="password" type="password" placeholder="Contraseña" [(ngModel)]="password" required>
           </div>
           <button mat-raised-button class="boton-base" type="submit" [disabled]="loginForm.invalid">INGRESAR</button>
+          <p>{{message}}</p>
           <p class="registrate" (click)="irRegistrar()">No tienes usuario ? - REGISTRATE</p>
       </form>
   </div>

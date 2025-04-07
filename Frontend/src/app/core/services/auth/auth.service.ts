@@ -10,7 +10,7 @@ export class AuthService {
 
   isAuthenticated = false;
   private authToken: string | null = null;
-  private apiURL = 'http://localhost:3000/login' // VER  private apiURL = environment.apiUrl + 'login';
+  private apiURL = 'http://localhost:3000/sessions' // VER  private apiURL = environment.apiUrl + 'login';
   private username : string | null = null;
 
   constructor(
@@ -30,7 +30,6 @@ export class AuthService {
 
   async loginUser(username: string, password: string): Promise<any> {
     var res$ = this.http.post(this.apiURL, { username, password }).pipe(take(1));
-
     const data:any = await lastValueFrom(res$);
 
     if (data.status == 200){
@@ -47,7 +46,4 @@ export class AuthService {
     }
   }
 
-  irRegistrar() {
-    this.router.navigate(['/register']);
-  }
 }
