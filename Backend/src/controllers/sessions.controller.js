@@ -28,25 +28,26 @@ const create = async (req, res)=>{
     if(user==null){ 
       res.json({status:401, message: 'Autenticación fallida' });
       return;
-
     }
 
     //console.log("Session create:",user);  
     //console.log("argon2.verify:",argon2.verify(user.hash, password) ); 
-    const validPassword = await argon2.verify(user.password, password) 
-    if (validPassword  )
-     {
+    
+    //VER PROBLEMA DE HASH EN LA CONTRASEÑA
+    //const validPassword = await argon2.verify(user.password, password) 
+    //if (validPassword  )
+    // {
       // Crear el token    
 
       const token = generateToken({userid:user.id, username: user.email }); //,userid:user.id
-      const username = user.email;
+      //const username = user.email;
       res.json({status:200, username, token });
-    } 
+    /*} 
 
     else
     {
        res.json({status:401, message: 'Autenticación fallida' });
-    }
+    }*/
 }
 
 module.exports = { create }

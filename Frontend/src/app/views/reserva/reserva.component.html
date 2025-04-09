@@ -10,7 +10,7 @@
     <div class="reserva-cancha">
       <div>
         <mat-form-field>
-          <mat-label *ngIf="!canchaSeleccionada">Seleccione un club...</mat-label>
+          <mat-label>Seleccione un club...</mat-label>
           <mat-select [(value)]="clubSeleccionado">
             <mat-option *ngFor="let c of clubs" [value]="c.id">
               {{ c.name }} - {{ c.address }}
@@ -29,7 +29,7 @@
         </mat-form-field>
       </div>
     </div>
-    <div class="reserva-detalle" *ngIf="canchaSeleccionada">
+    <div class="reserva-detalle">
       <div>
         <mat-form-field>
           <mat-label *ngIf="!fechaSeleccionada">Elija la fecha de la reserva...</mat-label>
