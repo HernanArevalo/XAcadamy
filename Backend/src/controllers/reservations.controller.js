@@ -20,7 +20,7 @@ const { QueryTypes } = require("sequelize");
 const list = async (req, res)=>{ 
     
     // Si no hay un usuario logeado utilizo una que exista en la base, solo para prueba.
-    let userid = req.auth && req.auth.userid ? req.auth.userid : 25;
+    let userid = req.auth && req.auth.userid ? req.auth.userid : 35;
     console.log(" list by user:",userid);
 
     const sql=`SELECT row_to_json(r) reservation FROM (

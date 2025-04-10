@@ -20,7 +20,6 @@ const create = async (req, res)=>{
 
     const { username, password } = req.body;
     
-
     //https://sequelize.org/docs/v6/core-concepts/model-querying-finders/#findone
 
     var user =  await User.findOne({ where: { email: username } });//,{ raw: true}
@@ -32,22 +31,16 @@ const create = async (req, res)=>{
 
     //console.log("Session create:",user);  
     //console.log("argon2.verify:",argon2.verify(user.hash, password) ); 
-    
-    //VER PROBLEMA DE HASH EN LA CONTRASEÑA
-    //const validPassword = await argon2.verify(user.password, password) 
-    //if (validPassword  )
-    // {
+
+    const validPassword = await argon2.verify(user.password, password) 
+    if (validPassword  )
+     {
       // Crear el token    
-
       const token = generateToken({userid:user.id, username: user.email }); //,userid:user.id
-      //const username = user.email;
       res.json({status:200, username, token });
-    /*} 
-
-    else
-    {
+    } else {
        res.json({status:401, message: 'Autenticación fallida' });
-    }*/
+    }
 }
 
 module.exports = { create }

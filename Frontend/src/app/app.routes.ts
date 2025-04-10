@@ -5,6 +5,8 @@ import { RegisterComponent } from './views/register/register.component';
 import { authGuard } from './core/services/auth/auth.guard';
 import { MisReservasComponent } from './views/mis-reservas/mis-reservas.component';
 import { PerfilComponent } from './views/perfil/perfil.component';
+import { ReservationsListComponent } from './views/reservations/reservations-list/reservations-list.component';
+import { ReservationsSearchComponent } from './views/reservations/reservations-search/reservations-search.component';
 
 export const routes: Routes = [
 
@@ -30,6 +32,14 @@ export const routes: Routes = [
     path: 'mis-reservas',
     component: MisReservasComponent,
     canActivate: [authGuard]
+  },
+  {
+    path: 'reservations/list',
+    component: ReservationsListComponent,
+  },
+  {
+    path: 'reservations/search',
+    component: ReservationsSearchComponent,
   },
   {
     path:'',
