@@ -16,8 +16,8 @@ import { AuthService } from '../../core/services/auth/auth.service';
 })
 export class LoginComponent {
 
-  username : string = "alice@gmail.com";
-  password : string = "secret";
+  username : string = "elias@gmail.com";
+  password : string = "123456";
   message="";
 
   error=true;

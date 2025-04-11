@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../core/services/auth/auth.service';
@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
+  @ViewChild('toggle') toggle!: ElementRef<HTMLInputElement>;
   private authService = inject(AuthService);
   private router = inject(Router);
 
@@ -22,6 +23,9 @@ export class HeaderComponent {
 
   click_logout(): void {
    this.authService.logout();
+   if (this.toggle?.nativeElement?.checked) {
+    this.toggle.nativeElement.checked = false;
+  }
    this.router.navigate(['/session']);
   }
 

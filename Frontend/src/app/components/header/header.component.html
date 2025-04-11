@@ -5,7 +5,7 @@
   </div>
 
   <div class="dropdown">
-    <input type="checkbox" id="dropdown-toggle" hidden />
+    <input type="checkbox" id="dropdown-toggle" #toggle hidden />
 
     <label for="dropdown-toggle" class="boton-menu" *ngIf="isLogged()">
       <mat-icon class="icono-menu">menu</mat-icon>
@@ -16,11 +16,11 @@
         <mat-icon>person</mat-icon>
         <span class="detalle-menu">Perfil</span>
       </a>
-      <a (click)="navigate('/mis-reservas')" class="boton-menu-material">
+      <a (click)="navigate('/reservations/list')" class="boton-menu-material"> <!--VER /mis-reservas-->
         <mat-icon>event</mat-icon>
         <span class="detalle-menu">Mis Turnos</span>
       </a>
-      <a (click)="navigate('/reserva')" class="boton-menu-material">
+      <a (click)="navigate('/reservations/search')" class="boton-menu-material"> <!--VER /reserva-->
         <mat-icon>add</mat-icon>
         <span class="detalle-menu">Reservar</span>
       </a>
