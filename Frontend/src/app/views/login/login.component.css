@@ -1,28 +1,21 @@
-.imagen-fondo {
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
-  opacity: 0.5;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
-}
-
-.contenedor-principal{
-  margin: 80px;
-}
-
 .formulario {
-  display: flex;
-  justify-content: center;
   max-width: 450px;
   margin: 0 auto;
   color: rgb(0, 0, 0);
-  background-color: #92d0fae1;
+  background-color: var(--light-green);
   padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--green);
 }
 
 input {
@@ -30,20 +23,57 @@ input {
   font-size: 16px;
   border-radius: 5px;
   box-sizing: border-box;
-  margin-bottom: 15px;
   width: 100%;
   max-width: 300px;
+  border: none;
+  background-color: var(--beige);
+  color: var(--green);
 }
 
 .registrate {
   cursor: pointer;
-  text-decoration: underline;
-  margin-top: 10px;
   font-size: 16px;
+  color: var(--green);
 }
 
 .registrate:hover {
-  color: #0056b3;
+  text-decoration: underline;
 }
 
+.button-div {
+  grid-column-start: 1;
+  grid-column-end: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 20px;
+}
 
+.form-button {
+  border-radius: 5px;
+  color: var(--beige);
+  background-color: var(--green);
+  border: none;
+  padding: 10px 30px;
+  font-size: 20px;
+  font-weight: 500;
+  max-width: 100%;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.form-button:hover {
+  color: var(--orange);
+}
+
+.form-button:disabled{
+  background-color: rgb(59, 59, 59);
+}
+
+@media only screen and (max-width: 600px) {
+  .formulario {
+    padding: 30px 10px;
+  }
+}
