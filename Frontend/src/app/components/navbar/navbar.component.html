@@ -1,0 +1,33 @@
+<div class="navbar">
+  <div class="logo-titulo">
+    <span class="material-symbols-outlined logo-icon">sports_baseball</span>
+    <h1 class="title-font titulo text-beige">smash</h1>
+  </div>
+
+  <div class="dropdown">
+    <input type="checkbox" id="dropdown-toggle" #toggle hidden />
+
+    <label for="dropdown-toggle" class="boton-menu" *ngIf="isLogged()">
+      <mat-icon class="icono-menu">menu</mat-icon>
+    </label>
+
+    <nav class="dropdown-content" aria-label="submenu">
+      <a (click)="navigate('/perfil')" class="boton-menu-material">
+        <mat-icon>person</mat-icon>
+        <span class="detalle-menu">Perfil</span>
+      </a>
+      <a (click)="navigate('/reservations/list')" class="boton-menu-material"> <!--VER /mis-reservas-->
+        <mat-icon>event</mat-icon>
+        <span class="detalle-menu">Mis Turnos</span>
+      </a>
+      <a (click)="navigate('/reservations/search')" class="boton-menu-material"> <!--VER /reserva-->
+        <mat-icon>add</mat-icon>
+        <span class="detalle-menu">Reservar</span>
+      </a>
+      <a (click)="click_logout()" class="boton-menu-material">
+        <mat-icon>logout</mat-icon>
+        <span class="detalle-menu">Cerrar Sesión</span>
+      </a>
+    </nav>
+  </div>
+</div>
