@@ -4,11 +4,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { HeaderComponent } from '@/components';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatFormFieldModule, MatButtonModule],
+  imports: [CommonModule, FormsModule, MatFormFieldModule, MatButtonModule, HeaderComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css'
 })
