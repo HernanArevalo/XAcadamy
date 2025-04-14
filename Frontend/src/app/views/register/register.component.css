@@ -15,6 +15,7 @@ form {
   gap: 10px;
   font-size: 20px;
   font-weight: 600;
+  color: var(--green);
 }
 
 input {
@@ -32,6 +33,7 @@ input {
   cursor: pointer;
   font-size: 16px;
   color: var(--green);
+  text-align: center;
 }
 
 .login:hover {
@@ -62,8 +64,31 @@ input {
   transition: all 0.3s;
 }
 
-.form-button:hover {
+.form-button:hover:enabled {
   color: var(--orange);
+}
+
+.form-button:disabled{
+  background-color: rgb(59, 59, 59);
+  cursor: default;
+}
+
+.form-message {
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.form-message.error {
+  background-color: #ffdddd;
+  color: #a10000;
+}
+
+.form-message.success {
+  background-color: #ddffdd;
+  color: #006600;
 }
 
 @media only screen and (max-width: 600px) {
@@ -71,3 +96,4 @@ input {
     padding: 30px 10px;
   }
 }
+

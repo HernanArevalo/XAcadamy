@@ -34,6 +34,7 @@ input {
   cursor: pointer;
   font-size: 16px;
   color: var(--green);
+  text-align: center;
 }
 
 .registrate:hover {
@@ -64,12 +65,13 @@ input {
   transition: all 0.3s;
 }
 
-.form-button:hover {
+.form-button:hover:enabled {
   color: var(--orange);
 }
 
 .form-button:disabled{
   background-color: rgb(59, 59, 59);
+  cursor: default;
 }
 
 @media only screen and (max-width: 600px) {
