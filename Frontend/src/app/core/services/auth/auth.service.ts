@@ -46,4 +46,15 @@ export class AuthService {
     }
   }
 
+  async registerUser(userData: registerUser): Promise<any> {
+    var res$ = this.http
+      .post(`${this.apiURL}/registerUser`, userData)
+      .pipe(take(1));
+    const data: any = await lastValueFrom(res$);
+
+    if (data.status == 200) {
+      this.setSession(data);
+    }
+    return data;
+  }
 }
