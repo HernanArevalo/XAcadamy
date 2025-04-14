@@ -4,21 +4,19 @@
     <label for="">Email:</label>
     <input
       matInput
-      id="username"
       name="username"
-      placeholder="Usuario"
       [(ngModel)]="username"
       required
     />
     <label for="">Contraseña:</label>
     <input
       matInput
-      id="password"
       name="password"
       type="password"
-      placeholder="Contraseña"
       [(ngModel)]="password"
+      minlength="6"
       required
+      #password="ngModel"
     />
     <div class="button-div">
       <button class="form-button" type="submit" [disabled]="loginForm.invalid">
