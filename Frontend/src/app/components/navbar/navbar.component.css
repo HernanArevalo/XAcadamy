@@ -1,0 +1,97 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.logo {
+  transition: transform 0.3s ease-in-out;
+}
+
+
+.titulo {
+  font-size: 50px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin: 0;
+
+}
+
+.logo-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boton-menu{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  width: 48px;
+  background-color: var(--beige);
+  border: 0;
+  border-radius: 5px;
+  box-sizing: border-box;
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+
+.icono-menu{
+  color: #000000;
+}
+.logo-icon{
+  font-size: 38px;
+}
+
+.detalle-menu{
+  font-size: 20px;
+}
+.dropdown {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Ocultar el menú por defecto */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 150px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Mostrar el menú cuando el checkbox está marcado */
+input[type="checkbox"]:checked ~ .dropdown-content {
+  display: flex;
+}
+
+.boton-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  width: 48px;
+  background-color: var(--beige);
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.boton-menu-material {
+  border-radius: 5px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  background-color: var(--beige);
+  color: var(--green);
+}
+a:hover {
+  cursor: pointer;
+}

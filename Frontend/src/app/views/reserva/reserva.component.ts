@@ -1,6 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Court } from '../../core/model/court';
-import { CourtService } from '../../core/services/court/court.service';
 import { CommonModule } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -9,30 +7,42 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
-import { ClubService } from '../../core/services/club/club.service';
-import { Club } from '../../core/model/club';
+
+import { HeaderComponent } from '@/components';
+import { Court, Club } from '@/core/model';
+import { CourtService, ClubService } from '@/core/services';
 
 @Component({
   selector: 'app-reserva',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatSelectModule, MatDatepickerModule, MatNativeDateModule ,MatInputModule, MatFormFieldModule, MatButtonModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatButtonModule,
+    HeaderComponent,
+  ],
   templateUrl: './reserva.component.html',
-  styleUrl: './reserva.component.css'
+  styleUrl: './reserva.component.css',
 })
-
 export class ReservaComponent implements OnInit {
-
-  clubs : Club[] = [];
+  clubs: Club[] = [];
   courts: Court[] = [];
-  horarios: [] = [];  //luego traer los horarios de la bdd
+  horarios: [] = []; //luego traer los horarios de la bdd
 
   clubSeleccionado: number | null = null;
   canchaSeleccionada: number | null = null;
   fechaSeleccionada: Date | null = null;
   horarioSeleccionado: string | null = null;
 
-
-  constructor( private courtService: CourtService, private clubService: ClubService ) {}
+  constructor(
+    private courtService: CourtService,
+    private clubService: ClubService
+  ) {}
 
   ngOnInit() {
     this.getClubs();
@@ -45,8 +55,8 @@ export class ReservaComponent implements OnInit {
         this.clubs = response.items;
       },
       error: (error) => {
-        console.error("Error cargando clubes:", error);
-      }
+        console.error('Error cargando clubes:', error);
+      },
     });
   }
 
@@ -56,10 +66,8 @@ export class ReservaComponent implements OnInit {
         this.courts = response.data;
       },
       error: (error) => {
-        console.error("Error cargando canchas:", error);
-      }
+        console.error('Error cargando canchas:', error);
+      },
     });
   }
-
-
 }
