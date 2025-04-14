@@ -1,27 +1,66 @@
-<app-header text="Registrate" />
+<app-header text="Registrate!" />
 <div class="formulario">
   <form #registerForm="ngForm" (ngSubmit)="submitForm(registerForm)">
     <label for="Nombre">Nombre:</label>
-    <input matInput />
+    <input
+      matInput
+      name="firstname"
+      type="text"
+      [(ngModel)]="userData.firstname"
+      required
+      #firstname="ngModel"
+    />
     <label for="Apellido">Apellido:</label>
-    <input matInput />
+    <input
+      matInput
+      name="lastname"
+      type="text"
+      [(ngModel)]="userData.lastname"
+      required
+      #lastname="ngModel"
+    />
     <label for="Teléfono">Teléfono:</label>
-    <input matInput />
-    <label for="Localidad">Localidad:</label>
-    <input matInput />
-    <label for="Usuario">Usuario:</label>
-    <input matInput />
+    <input
+      matInput
+      name="phone"
+      type="text"
+      [(ngModel)]="userData.phone"
+      required
+      #phone="ngModel"
+    />
+    <label for="Usuario">Email:</label>
+    <input
+      matInput
+      name="email"
+      [(ngModel)]="userData.email"
+      type="email"
+      required
+      #email="ngModel"
+      
+    />
     <label for="Usuario">Contraseña:</label>
-    <input matInput type="password" />
+    <input
+      matInput
+      name="password"
+      type="password"
+      [(ngModel)]="userData.password"
+      required
+      minlength="6"
+      #password="ngModel"
+    />
     <div class="button-div">
       <button
         class="form-button"
         type="submit"
         [disabled]="registerForm.invalid"
+        required
       >
-        REGISTRAR
+        REGISTRARSE
       </button>
       <p class="login" (click)="irLogin()">Tenés una cuenta? INICIÁ SESIÓN</p>
     </div>
   </form>
+  <div *ngIf="message" class="form-message" [class.error]="error" [class.success]="!error">
+    {{ message }}
+  </div>
 </div>
