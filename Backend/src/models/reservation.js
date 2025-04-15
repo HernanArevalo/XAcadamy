@@ -42,7 +42,7 @@ const Reservation = sequelize.define(
       references: { model: Club, key: "id" },
     },
   },
-  { tableName: "reservations", timestamps: false }
+  { tableName: "Reservations", timestamps: false }
 );
 
 // Reservation.belongsTo(User, { foreignKey: "user_id", onDelete: "CASCADE" });

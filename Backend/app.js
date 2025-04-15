@@ -4,6 +4,7 @@ const express = require("express");
 const cors = require("cors");
 //const sequelize = require("./config/database");
 const routes = require("./src/routes");
+const { isCelebrateError } = require('celebrate');
 const {isAuthenticated} = require('./src/middlewares');
 
 const app = express();
@@ -63,11 +64,15 @@ app.get('/protected',isAuthenticated,(req, res) => {
 
 
 app.use('/sessions', routes.sessions);
-//app.use('/reservations',isAuthenticated, routes.reservations);
-app.use('/reservations', routes.reservations);
+app.use('/reservations',isAuthenticated, routes.reservations);
+
+
+// Las siguientes rutas estan sin authenticar para facilitar el desarrollo 
 app.use('/clubs', routes.clubs);
+//app.use('/clubs',isAuthenticated, routes.clubs);
 
 app.use("/courts", routes.courts);
+//app.use("/courts", isAuthenticated, routes.courts);
 
 
 
