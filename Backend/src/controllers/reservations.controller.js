@@ -21,9 +21,6 @@ const reservationService = require('../services/reservation.service')
 
 const list = async (req, res)=>{ 
     
-    // Si no hay un usuario logeado utilizo una que exista en la base, solo para prueba.
-
-
     let userid = req.auth && req.auth.userid ? req.auth.userid : 0;
   
 
