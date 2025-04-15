@@ -22,10 +22,6 @@ const Court = sequelize.define(
     club_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: {
-        model: Club,
-        key: "id",
-      },
     },
   },
   {

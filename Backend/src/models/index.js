@@ -7,7 +7,7 @@ const Club = require("./club");
 const Court = require("./court");
 const Schedule = require("./schedule");
 const Reservation = require("./reservation");
-
+ 
 // Definir relaciones después de importar todo
 Role.hasMany(User, { foreignKey: "role_id" });
 User.belongsTo(Role, { foreignKey: "role_id" });
