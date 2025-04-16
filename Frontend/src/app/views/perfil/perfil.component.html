@@ -9,6 +9,7 @@
         [(ngModel)]="userData.firstname"
         required
         #firstname="ngModel"
+        [disabled]="true"
       />
       <label for="Apellido">Apellido:</label>
       <input
@@ -18,6 +19,7 @@
         [(ngModel)]="userData.lastname"
         required
         #lastname="ngModel"
+        [disabled]="true"
       />
       <label for="Teléfono">Teléfono:</label>
       <input
@@ -27,6 +29,7 @@
         [(ngModel)]="userData.phone"
         required
         #phone="ngModel"
+        [disabled]="true"
       />
       <label for="Usuario">Email:</label>
       <input
@@ -36,7 +39,7 @@
         type="email"
         required
         #email="ngModel"
-
+        [disabled]="true"
       />
       <label for="Usuario">Contraseña:</label>
       <input
@@ -47,6 +50,7 @@
         required
         minlength="6"
         #password="ngModel"
+        [disabled]="true"
       />
     </form>
   </div>

@@ -34,7 +34,7 @@ export class LoginComponent {
       if (res.status == 200) {
        this.error=false;
        this.message = 'Login Exitoso!';
-       setTimeout(()=>{ this.router.navigate(['/reservations/search'])}, 300);
+       setTimeout(()=>{ this.router.navigate(['/reservations/list'])}, 300);
        }else
         this.message = 'Error al intentar loguearse.';
     }

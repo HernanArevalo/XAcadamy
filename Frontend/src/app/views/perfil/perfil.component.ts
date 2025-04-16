@@ -25,17 +25,23 @@ export class PerfilComponent {
 
   constructor(
     private authService: AuthService,
-    private router: Router,
     ){}
 
   ngOnInit(): any {
+    const res = this.authService.getUserData()
+    if(res){
+      console.log("DATOS DEL USUARIO: ",res)
+      this.userData.firstname = res.firstname;
+      this.userData.lastname = res.lastname;
+      this.userData.phone = res.phone;
+      this.userData.email = res.email;
+      this.userData.password = res.password;
+    };
   }
 
-
-    submitForm(form: NgForm) {
+  submitForm(form: NgForm) {
     if(form.valid)
       console.log('Ver Actualización de datos');
   }
-
 
 }
