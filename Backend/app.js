@@ -4,7 +4,9 @@ const express = require("express");
 const cors = require("cors");
 //const sequelize = require("./config/database");
 const routes = require("./src/routes");
-const { isAuthenticated } = require("./src/middlewares");
+
+const { isCelebrateError } = require('celebrate');
+const {isAuthenticated} = require('./src/middlewares');
 const userRouter = require("./src/routes/user.routes");
 
 const app = express();
@@ -53,14 +55,20 @@ app.get("/protected", isAuthenticated, (req, res) => {
   res.json({ status: 200, authenticated: true });
 });
 
-app.use("/sessions", routes.sessions);
-//app.use('/reservations',isAuthenticated, routes.reservations);
-app.use("/reservations", routes.reservations);
-app.use("/clubs", routes.clubs);
+
+app.use('/sessions', routes.sessions);
+app.use('/reservations',isAuthenticated, routes.reservations);
+
+
+// Las siguientes rutas estan sin authenticar para facilitar el desarrollo 
+app.use('/clubs', routes.clubs);
+//app.use('/clubs',isAuthenticated, routes.clubs);
+
 
 app.use("/courts", routes.courts);
+//app.use("/courts", isAuthenticated, routes.courts);
 
-app.use("/sessions", userRouter);
+//app.use("/sessions", userRouter);
 
 //---------------------------------
 //  Error handlers
