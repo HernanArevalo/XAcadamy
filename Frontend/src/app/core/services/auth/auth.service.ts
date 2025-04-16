@@ -11,8 +11,9 @@ import { environment } from '../../../../environments';
 export class AuthService {
   isAuthenticated = false;
   private authToken: string | null = null;
-  private apiURL = environment.apiUrl + '/sessions';
+  private apiURL = environment.apiUrl + 'sessions';
   private username: string | null = null;
+  private userData: any = null;
 
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -37,7 +38,7 @@ export class AuthService {
       .post(this.apiURL, { username, password })
       .pipe(take(1));
     const data: any = await lastValueFrom(res$);
-
+    console.log("RESPUESTA DATOS DE LA SESION: ",data)
     if (data.status == 200) {
       this.setSession(data);
     }
@@ -49,6 +50,7 @@ export class AuthService {
       this.isAuthenticated = true;
       this.authToken = body.token;
       this.username = body.username;
+      this.userData = body.user || body;
     }
   }
 
@@ -62,5 +64,9 @@ export class AuthService {
       this.setSession(data);
     }
     return data;
+  }
+
+  getUserData(): any {
+    return this.userData;
   }
 }

@@ -4,6 +4,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { Router } from '@angular/router';
+import { AuthService } from '../../core/services/auth/auth.service';
 
 @Component({
   selector: 'app-perfil',
@@ -14,19 +15,33 @@ import { Router } from '@angular/router';
 })
 export class PerfilComponent {
 
+  userData = {
+    firstname: '',
+    lastname: '',
+    phone:'',
+    email: '',
+    password: ''
+  };
+
   constructor(
-      //private userService: UserService,
-      private router: Router
+    private authService: AuthService,
     ){}
 
+  ngOnInit(): any {
+    const res = this.authService.getUserData()
+    if(res){
+      console.log("DATOS DEL USUARIO: ",res)
+      this.userData.firstname = res.firstname;
+      this.userData.lastname = res.lastname;
+      this.userData.phone = res.phone;
+      this.userData.email = res.email;
+      this.userData.password = res.password;
+    };
+  }
 
-    submitForm(form: NgForm) {
-      if(form.valid)
-
-        //Validar datos e ir al loguin
-
-        this.router.navigate(['/session'])
-    }
-
+  submitForm(form: NgForm) {
+    if(form.valid)
+      console.log('Ver Actualización de datos');
+  }
 
 }
