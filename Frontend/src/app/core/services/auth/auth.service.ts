@@ -11,7 +11,7 @@ import { environment } from '../../../../environments';
 export class AuthService {
   isAuthenticated = false;
   private authToken: string | null = null;
-  private apiURL = environment.apiUrl + '/sessions';
+  private apiURL = environment.apiUrl + 'sessions';
   private username: string | null = null;
 
   constructor(private http: HttpClient, private router: Router) {}

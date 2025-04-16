@@ -1,33 +1,54 @@
-<p>perfil works!</p>
-<div>
-  <img src="canchasFondo.jpg" alt="canchasFondo" class="imagen-fondo">
+  <h1>Datos Personales</h1>
+  <div class="formulario">
+    <form #registerForm="ngForm" (ngSubmit)="submitForm(registerForm)">
+      <label for="Nombre">Nombre:</label>
+      <input
+        matInput
+        name="firstname"
+        type="text"
+        [(ngModel)]="userData.firstname"
+        required
+        #firstname="ngModel"
+      />
+      <label for="Apellido">Apellido:</label>
+      <input
+        matInput
+        name="lastname"
+        type="text"
+        [(ngModel)]="userData.lastname"
+        required
+        #lastname="ngModel"
+      />
+      <label for="Teléfono">Teléfono:</label>
+      <input
+        matInput
+        name="phone"
+        type="text"
+        [(ngModel)]="userData.phone"
+        required
+        #phone="ngModel"
+      />
+      <label for="Usuario">Email:</label>
+      <input
+        matInput
+        name="email"
+        [(ngModel)]="userData.email"
+        type="email"
+        required
+        #email="ngModel"
 
-  <div class="contenedor-principal">
-
-    <div class="formulario">
-      <form #registerForm="ngForm" (ngSubmit)="submitForm(registerForm)">
-        <h6>Mis datos personales.</h6>
-        <div>
-          <input matInput placeholder="Nombre">
-        </div>
-        <div>
-          <input matInput placeholder="Apellido">
-        </div>
-        <div>
-          <input matInput placeholder="Teléfono">
-        </div>
-        <div>
-          <input matInput placeholder="Localidad">
-        </div>
-        <div>
-          <input matInput placeholder="Usuario">
-        </div>
-        <div>
-          <input matInput type="password" placeholder="Contraseña">
-        </div>
-      </form>
-    </div>
-
+      />
+      <label for="Usuario">Contraseña:</label>
+      <input
+        matInput
+        name="password"
+        type="password"
+        [(ngModel)]="userData.password"
+        required
+        minlength="6"
+        #password="ngModel"
+      />
+    </form>
   </div>
 
-</div>
+

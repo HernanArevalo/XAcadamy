@@ -29,12 +29,12 @@ export class LoginComponent {
 
   async submitForm(form: NgForm) {
     if(form.valid){
-      let res = await this.authService.loginUser(this.username,this.password);  //pasar los datos del formulario
+      let res = await this.authService.loginUser(form.value.username,form.value.password);
 
       if (res.status == 200) {
        this.error=false;
        this.message = 'Login Exitoso!';
-       setTimeout(()=>{ this.router.navigate(['/reserva'])}, 300);
+       setTimeout(()=>{ this.router.navigate(['/reservations/search'])}, 300);
        }else
         this.message = 'Error al intentar loguearse.';
     }
