@@ -5,6 +5,8 @@
 const db = require("../database");
 const { QueryTypes } = require("sequelize");
 
+const reservationService = require('../services/reservation.service') 
+
 //console.log("typeof:",typeof(players),Object.keys(players));
 
 
@@ -19,13 +21,14 @@ const { QueryTypes } = require("sequelize");
 
 const list = async (req, res)=>{ 
     
-    // Si no hay un usuario logeado utilizo una que exista en la base, solo para prueba.
-    let userid = req.auth && req.auth.userid ? req.auth.userid : 35;
+    let userid = req.auth && req.auth.userid ? req.auth.userid : 0;
+  
+
     console.log(" list by user:",userid);
 
     const sql=`SELECT row_to_json(r) reservation FROM (
         SELECT id,day,        
-                (SELECT concat(to_char(slot_start,'HH24:MM:SS'),'-',to_char(slot_end,'HH24:MM:SS')) FROM "Schedules" schedules where  res.schedule_id = schedules.id ) schedule_slot,              
+                (SELECT concat(to_char(slot_start,'HH24:MI:SS'),'-',to_char(slot_end,'HH24:MI:SS')) FROM "Schedules" schedules where  res.schedule_id = schedules.id ) schedule_slot,              
                 (SELECT name FROM "Clubs" clubs where  res.club_id = clubs.id ) club_name, 
                 (SELECT name FROM "Courts" courts where  res.court_id = courts.id ) court_name,                
                 'Confirmado' game_state,
@@ -62,16 +65,17 @@ const search = async (req, res)=>{
 
     const sql=`
     SELECT  json_build_object(
-        'slot_id', schedules.id,
-        'slot_start',to_char(slot_start,'HH24:MM:SS'),
-        'slot_end',to_char(slot_end,'HH24:MM:SS'),
-        'day',  $day_value::varchar,
-        'free_courts', ARRAY(SELECT row_to_json(r)
-                        FROM (SELECT courts.id court_id,courts.name court_name,courts.club_id                     
-                                  FROM  "Courts" courts
-                                  WHERE courts.club_id = $club_value AND courts.club_id NOT IN (SELECT club_id FROM "Reservations" res WHERE res.day=TO_DATE($day_value,'YYYY-MM-DD') AND res.schedule_id = schedules.id)) r )) 
-        as slot FROM "Schedules" schedules
-        WHERE schedules.club_id=$club_value; `
+      'slot_id', schedules.id,
+      'slot_start',slot_start,
+      'slot_end',slot_end,
+      'day',  $day_value::varchar,
+      'free_courts', ARRAY(SELECT row_to_json(r)
+                      FROM (SELECT courts.id court_id,courts.name court_name,courts.club_id                     
+                                FROM  "Courts" courts
+                                WHERE courts.club_id = $club_value AND courts.id NOT IN (SELECT res.court_id FROM "Reservations" res WHERE res.club_id =$club_value AND res.day=TO_DATE($day_value,'YYYY-MM-DD') AND res.schedule_id = schedules.id  )) r )) 
+      as slot FROM "Schedules" schedules
+      WHERE schedules.club_id=$club_value; `
+
 
         result =  await db.query(sql, {
             bind,
@@ -79,15 +83,38 @@ const search = async (req, res)=>{
           });
 
     
-        res.json({status:200,items:result});
-                   
+        res.json({status:200,items:result});                   
 } 
  
- 
+const create = async (req, res)=>{ 
+    console.log(" create reservations:");
+
+    let user_id = req.auth.userid
+
+    try {
+      //console.log(" body:",req.body);
+      const { day, schedule_id, court_id, club_id } = req.body;
+
+      const reservation = { day, schedule_id, user_id, court_id, club_id};
+      console.log("  reserve:",reservation);
+
+      const newRes = await reservationService.createReservation(reservation);
+      return res
+        .status(200)
+        .json({status:200, message: "create reservation successful", data: newRes });
+    } catch (error) {
+      console.log("  error:",error);
+      res.status(400).json({ error });
+    }
+    
+    
+
+}
 
 
 // Export of all methods as object 
 module.exports = { 
     list,
-    search
+    search,
+    create
 }

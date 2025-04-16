@@ -1,34 +1,66 @@
-<div>
-  <img src="canchasFondo.jpg" alt="canchasFondo" class="imagen-fondo">
-
-  <div class="contenedor-principal">
-
-    <div class="formulario">
-      <form #registerForm="ngForm" (ngSubmit)="submitForm(registerForm)">
-        <h6>Complete sus datos.</h6>
-        <div>
-          <input matInput placeholder="Nombre">
-        </div>
-        <div>
-          <input matInput placeholder="Apellido">
-        </div>
-        <div>
-          <input matInput placeholder="Teléfono">
-        </div>
-        <div>
-          <input matInput placeholder="Localidad">
-        </div>
-        <div>
-          <input matInput placeholder="Usuario">
-        </div>
-        <div>
-          <input matInput type="password" placeholder="Contraseña">
-        </div>
-      <button mat-raised-button class="boton-base" type="submit" [disabled]="registerForm.invalid">REGISTRAR</button>
-      <p class="login" (click)="irLogin()">Ya tengo usuario! - IR A INICIAR SESIÓN</p>
-      </form>
+<app-header text="Registrate!" />
+<div class="formulario">
+  <form #registerForm="ngForm" (ngSubmit)="submitForm(registerForm)">
+    <label for="Nombre">Nombre:</label>
+    <input
+      matInput
+      name="firstname"
+      type="text"
+      [(ngModel)]="userData.firstname"
+      required
+      #firstname="ngModel"
+    />
+    <label for="Apellido">Apellido:</label>
+    <input
+      matInput
+      name="lastname"
+      type="text"
+      [(ngModel)]="userData.lastname"
+      required
+      #lastname="ngModel"
+    />
+    <label for="Teléfono">Teléfono:</label>
+    <input
+      matInput
+      name="phone"
+      type="text"
+      [(ngModel)]="userData.phone"
+      required
+      #phone="ngModel"
+    />
+    <label for="Usuario">Email:</label>
+    <input
+      matInput
+      name="email"
+      [(ngModel)]="userData.email"
+      type="email"
+      required
+      #email="ngModel"
+      
+    />
+    <label for="Usuario">Contraseña:</label>
+    <input
+      matInput
+      name="password"
+      type="password"
+      [(ngModel)]="userData.password"
+      required
+      minlength="6"
+      #password="ngModel"
+    />
+    <div class="button-div">
+      <button
+        class="form-button"
+        type="submit"
+        [disabled]="registerForm.invalid"
+        required
+      >
+        REGISTRARSE
+      </button>
+      <p class="login" (click)="irLogin()">Tenés una cuenta? INICIÁ SESIÓN</p>
     </div>
-
+  </form>
+  <div *ngIf="message" class="form-message" [class.error]="error" [class.success]="!error">
+    {{ message }}
   </div>
-
 </div>
