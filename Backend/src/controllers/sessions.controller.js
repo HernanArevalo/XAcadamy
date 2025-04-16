@@ -37,7 +37,9 @@ const create = async (req, res) => {
 
     const token = generateToken({ userid: user.id, username: user.email }); //,userid:user.id
     const username = user.email;
-    res.json({ status: 200, username, token });
+
+    res.json({ status: 200, username, token, user });
+    
   } else {
     res.json({ status: 401, message: "Autenticación fallida" });
   }
