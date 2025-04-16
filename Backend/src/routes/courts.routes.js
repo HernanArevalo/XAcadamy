@@ -8,10 +8,12 @@ var {validator} = require('../middlewares');
 
 //validator.courtsNew
 
-
-
 router.post("/create",validator.courtNew, controller.createCourt);
 
 router.get("/", controller.findAllCourts);
+
+// Alternativas: Elias decidilo vos
+//router.get("/all", controller.findAllCourts);
+//router.get("/list", controller.findAllCourts);
 
 module.exports = router;
