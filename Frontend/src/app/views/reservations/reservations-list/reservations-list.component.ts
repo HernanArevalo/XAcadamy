@@ -12,25 +12,25 @@ import {ReservationsListTableComponent} from '../reservations-list-table/reserva
   styleUrl: './reservations-list.component.css'
 })
 export class ReservationsListComponent {
-  
+
   private api = inject(ApiService);
 
-  items = []; 
-  
+  items = [];
+
   // ---------------------------
 
-  
-     
+
+
   // Al cargarse la pagina busca las reservas del usuario logueado
   ngOnInit() {
 
-      this.fetchReservations();      
+      this.fetchReservations();
 
   }
-  
+
   // TODO:  filtrar pasado presente, por dia  ?
-  fetchReservations(): void {  
-   
+  fetchReservations(): void {
+
     this.api.getReservationsList().subscribe({
       next: (resp) => { this.items = resp.items.map( (e :any)=> ({...e.reservation}))
                         //console.log("ReservationsList, fetchReservations next:", this.items.length)

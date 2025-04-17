@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { inject } from '@angular/core';
 import {MatButtonModule} from '@angular/material/button';
-import {  
+import { CommonModule } from '@angular/common';
+import {
   MAT_DIALOG_DATA,
   MatDialogActions,
   MatDialogClose,
@@ -12,21 +13,25 @@ import {
 @Component({
   selector: 'app-reservation-create-dialog',
   standalone: true,
-  imports: [MatButtonModule, MatDialogActions, MatDialogClose, MatDialogTitle, MatDialogContent],
+  imports: [CommonModule, MatButtonModule, MatDialogActions, MatDialogClose, MatDialogTitle, MatDialogContent],
   templateUrl: './reservation-create-dialog.component.html',
   styleUrl: './reservation-create-dialog.component.css'
 })
 export class ReservationCreateDialogComponent {
 
   readonly dialogRef = inject(MatDialogRef<ReservationCreateDialogComponent>);
-   
-  data = inject(MAT_DIALOG_DATA);     
+
+  data = inject(MAT_DIALOG_DATA);
+
+  formatSchedule(time: string): string {
+    return time?.slice(0, 5) || '';
+  }
   
   save() {
     // Llamar al api.CreateReservation(this.data);
     // if error show
     // if ok close
-    
+
     this.dialogRef.close(true);
   }
 

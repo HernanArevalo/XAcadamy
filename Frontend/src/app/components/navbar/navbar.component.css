@@ -94,4 +94,5 @@ input[type="checkbox"]:checked ~ .dropdown-content {
 }
 a:hover {
   cursor: pointer;
+  color: var(--orange);
 }
