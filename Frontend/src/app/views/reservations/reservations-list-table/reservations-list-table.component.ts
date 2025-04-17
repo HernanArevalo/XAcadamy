@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import {MatTableModule} from '@angular/material/table';
+import { CommonModule } from '@angular/common';
 
 export interface ReservationElement {
   id:number;
@@ -15,7 +16,7 @@ export interface ReservationElement {
 @Component({
   selector: 'app-reservations-list-table',
   standalone: true,
-  imports: [MatTableModule],
+  imports: [CommonModule, MatTableModule],
   templateUrl: './reservations-list-table.component.html',
   styleUrl: './reservations-list-table.component.css'
 })
@@ -27,7 +28,7 @@ export class ReservationsListTableComponent {
     'fecha',
     'schedule_slot',
     'club_name',
-    'court_name',    
+    'court_name',
     'game_state'
    ];
 
@@ -35,10 +36,10 @@ export class ReservationsListTableComponent {
   // Detectar el evento click
   clickedRow( row : ReservationElement ): void{
 
-    console.log("clickedRow:", row);    
-    
+    console.log("clickedRow:", row);
+
     //Route to /games
-    //this.router.navigate([`/games/show/${row.game_id}`]);     
+    //this.router.navigate([`/games/show/${row.game_id}`]);
  }
 
 }

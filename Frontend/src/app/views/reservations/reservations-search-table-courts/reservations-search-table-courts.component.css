@@ -1,19 +1,20 @@
 .courts-layout{
     display: flex;
-    align-items: center;    
-    
-
-    
+    align-items: center;
 }
 
-.button{    
-    background-color: green;
-    color: white;
+.button{
+    background-color: var(--light-green) !important;
+    color: var(--beige) !important;
     font-size: 18px;
     border-radius: 5px;
-    margin: 8px;    
+    margin: 8px;
     height: 35px;
     cursor: pointer;
-    box-shadow: 0 0 5px rgb(255, 255, 255);
-  }
+    transition: all 0.3s;
+}
+
+.button:hover{
+  color: var(--orange) !important;
+}
 

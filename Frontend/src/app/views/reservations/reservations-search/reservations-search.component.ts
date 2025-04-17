@@ -90,7 +90,7 @@ export class ReservationsSearchComponent {
       //this.dialog.open(ReservationCreateDialogComponent, dialogConfig);
       const dialogRef = this.dialog.open(ReservationCreateDialogComponent, dialogConfig);
 
-      dialogRef.afterClosed().subscribe( result => { if (result) this.onReservationCreate(data)  }); 
+      dialogRef.afterClosed().subscribe( result => { if (result) this.onReservationCreate(data)  });
   }
 
   async onReservationCreate(data: any) {
@@ -116,4 +116,7 @@ export class ReservationsSearchComponent {
 
    }
 
+   formatSchedule(time: string): string {
+    return time?.slice(0, 5) || '';
+  }
 }
