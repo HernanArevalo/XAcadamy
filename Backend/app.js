@@ -68,7 +68,7 @@ app.use('/clubs', routes.clubs);
 app.use("/courts", routes.courts);
 //app.use("/courts", isAuthenticated, routes.courts);
 
-//app.use("/sessions", userRouter);
+app.use("/sessions", userRouter);
 
 //---------------------------------
 //  Error handlers

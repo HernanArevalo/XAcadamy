@@ -15,4 +15,13 @@ const findAllCourt = async () => {
   return courts;
 };
 
-module.exports = { create, findCourtByName, findAllCourt };
+const findAllCourtClub = async (clubId) => {
+  const courts = await Court.findAll({where: {club_id: clubId}});
+  return courts;
+};
+
+const deleteCourts = async (clubId) => {
+  await Court.destroy({where: {club_id: clubId}});
+};
+
+module.exports = { create, findCourtByName, findAllCourt, findAllCourtClub, deleteCourts };
