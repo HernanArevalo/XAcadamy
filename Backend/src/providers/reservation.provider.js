@@ -5,6 +5,14 @@ const createReservation = async (data) => {
   return newElement;
 };
 
+const findReservationByClub = async (clubId) => {
+  const reservations = await Reservation.findAll({where: {club_id: clubId}});
+  return reservations;
+};
+
+const deleteReservation = async (clubId) => {
+  await Reservation.destroy({where: {club_id: clubId}});
+};
 
 
-module.exports = { createReservation };
+module.exports = { createReservation, deleteReservation, findReservationByClub};

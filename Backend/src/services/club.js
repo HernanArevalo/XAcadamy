@@ -1,4 +1,4 @@
-const {clubProvider, userProvider, scheduleProvider, courtProvider} = require("../providers")
+const {clubProvider, userProvider, scheduleProvider, courtProvider, reservationProvider} = require("../providers")
 
 const createClub = async(user,newClub) => {
     
@@ -52,6 +52,11 @@ const deleteClub = async (userId) => {
     const clubCourt = await courtProvider.findAllCourtClub(userClub.id);
     if (clubCourt.length > 0) {
         await courtProvider.deleteCourts(userClub.id);
+    }
+    //delete reservation?
+    const reservations = await reservationProvider.findReservationByClub(userClub.id);
+    if (reservations.length > 0) {
+        await reservationProvider.deleteReservation(userClub.id);
     }
 
     //delete Club
