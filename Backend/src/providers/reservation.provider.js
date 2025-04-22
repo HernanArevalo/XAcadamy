@@ -16,7 +16,7 @@ const findReservationByCourt = async (courtId) => {
 }
 
 const findReservationBySchedule = async (scheduleId) => {
-  const reservations = await Reservation.findAll({where:{schedule_id: scheduleId0}});
+  const reservations = await Reservation.findAll({where:{schedule_id: scheduleId}});
   return reservations
 };
 
