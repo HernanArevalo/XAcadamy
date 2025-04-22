@@ -70,6 +70,8 @@ app.use("/courts", isAuthenticated, routes.courts);
 
 app.use("/sessions", userRouter);
 
+app.use("/schedules", isAuthenticated, routes.schedules);
+
 //---------------------------------
 //  Error handlers
 //---------------------------------
