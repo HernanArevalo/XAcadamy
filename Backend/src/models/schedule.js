@@ -11,11 +11,11 @@ const Schedule = sequelize.define(
       primaryKey: true,
     },
     slot_start: {
-      type: DataTypes.DATE,
+      type: DataTypes.TIME,
       allowNull: false,
     },
     slot_end: {
-      type: DataTypes.DATE,
+      type: DataTypes.TIME,
       allowNull: false,
     },
     club_id: {

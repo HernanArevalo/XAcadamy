@@ -2,7 +2,8 @@ const isAuthenticated = require('./isAuthenticated.js');
 const {sessionNew} = require('./validators/session.schema.js')
 const {reservationCreate} = require('./validators/reservation.schema.js')
 
-const {courtNew}  =require('./validators/court.schema.js')
+const {courtNew}  =require('./validators/court.schema.js');
+const { newClub } = require('./validators/club.schema.js');
 
 //console.log("typeof:",typeof(validator),Object.keys(validator));
-module.exports= {isAuthenticated, validator:{sessionNew,reservationCreate,courtNew}};
+module.exports= {isAuthenticated, validator:{sessionNew,reservationCreate,courtNew, newClub}};
