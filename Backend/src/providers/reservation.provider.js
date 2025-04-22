@@ -15,6 +15,11 @@ const findReservationByCourt = async (courtId) => {
   return reservations;
 }
 
+const findReservationBySchedule = async (scheduleId) => {
+  const reservations = await Reservation.findAll({where:{schedule_id: scheduleId0}});
+  return reservations
+};
+
 const deleteReservation = async (clubId) => {
   await Reservation.destroy({where: {club_id: clubId}});
 };
@@ -23,5 +28,10 @@ const deleteReservationByCourt = async (courtId) => {
   await Reservation.destroy({where: {court_id: courtId}});
 };
 
+const deleteReservationBySchedule = async (scheduleId) => {
+  await Reservation.destroy({where: {schedule_id: scheduleId}});
+};
 
-module.exports = { createReservation, deleteReservation, findReservationByClub, findReservationByCourt, deleteReservationByCourt};
+
+
+module.exports = { createReservation, deleteReservation, findReservationByClub, findReservationByCourt, deleteReservationByCourt, deleteReservationBySchedule, findReservationBySchedule};

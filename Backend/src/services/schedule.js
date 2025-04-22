@@ -1,4 +1,4 @@
-const { clubProvider, scheduleProvider } = require("../providers");
+const { clubProvider, scheduleProvider, reservationProvider } = require("../providers");
 
 
 const createSchedule = async (userId, schedules) => {
@@ -76,6 +76,12 @@ const deleteSchedule = async (userId, scheduleId) => {
     const scheduleExist = await scheduleProvider.getOneSchedule(scheduleId);
     if (!scheduleExist) {
         throw { status: 400, message: "The user does not have schedule" };
+    }
+
+    //delete reservation?
+    const reservationExist = await reservationProvider.findReservationBySchedule(scheduleId);
+    if (reservationExist > 0) {
+        await reservationProvider.deleteReservationBySchedule(scheduleId);
     }
 
     return await scheduleProvider.deleteScheduleById(scheduleId);
