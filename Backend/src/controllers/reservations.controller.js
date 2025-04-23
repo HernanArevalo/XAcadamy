@@ -27,13 +27,18 @@ const list = async (req, res)=>{
     console.log(" list by user:",userid);
 
     const sql=`SELECT row_to_json(r) reservation FROM (
-        SELECT id,day,        
-                (SELECT concat(to_char(slot_start,'HH24:MI:SS'),'-',to_char(slot_end,'HH24:MI:SS')) FROM "Schedules" schedules where  res.schedule_id = schedules.id ) schedule_slot,              
-                (SELECT name FROM "Clubs" clubs where  res.club_id = clubs.id ) club_name, 
-                (SELECT name FROM "Courts" courts where  res.court_id = courts.id ) court_name,                
-                'Confirmado' game_state,
-                 1  game_id
-                 FROM "Reservations" res where user_id=$userid ORDER BY  day,schedule_slot,club_name,court_name) r ;;`
+      SELECT id,day,        
+              (SELECT concat(to_char(slot_start,'HH24:MI:SS'),'-',to_char(slot_end,'HH24:MI:SS')) FROM "Schedules" schedules where  res.schedule_id = schedules.id ) schedule_slot,              
+              (SELECT name FROM "Clubs" clubs where  res.club_id = clubs.id ) club_name, 
+              (SELECT name FROM "Courts" courts where  res.court_id = courts.id ) court_name,                
+              (SELECT concat(firstname,' ',lastname) FROM "Users" users where  res.opponent_id = users.id ) opponent_name,
+              CASE WHEN res.opponent_id is null THEN 'No asignado'
+              WHEN res.opponent_id=-1 THEN 'En busqueda'                
+              ELSE 'Asignado'
+              END
+              AS opponent_state,
+              res.opponent_id                 
+               FROM "Reservations" res where user_id=$userid ORDER BY  day,schedule_slot,club_name,court_name) r ;`
 
     result =  await db.query(sql, {
             bind: { userid },
