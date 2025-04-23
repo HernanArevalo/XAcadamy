@@ -1,10 +1,8 @@
 import { Injectable } from '@angular/core';
 import { inject } from '@angular/core';
-//import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from "rxjs";
-import { tap } from 'rxjs/operators';
-//import {  take, lastValueFrom } from 'rxjs';
+import { lastValueFrom, Observable } from "rxjs";
+import { take, tap } from 'rxjs/operators';
 import { AuthService } from '../auth/auth.service';
 import { environment } from '../../../../environments/environment';
 
@@ -17,6 +15,7 @@ export class ApiService {
 
   private urlReservationsList = environment.apiUrl + 'reservations/list';
   private urlReservationsSearch = environment.apiUrl + 'reservations/search';
+  private urlReservationsCreate = environment.apiUrl + 'reservations/create';
   private urlClubs = environment.apiUrl + 'clubs';
   private urlPlayers = environment.apiUrl + 'players';
 
@@ -38,8 +37,14 @@ export class ApiService {
 
   getReservationsSearch(query : any): Observable<any>  {
     return this.http.get(this.urlReservationsSearch, { params: query , headers: this.getAuthHeaders()})
-    //.pipe( tap(value => { console.log('Spy:', value); }));
   }
+
+  async postReservationCreate(data:object): Promise<any> {
+    var token : string = (this.authService.getToken() as string);
+    var res$ = this.http.post(this.urlReservationsCreate, data,{  headers: { Authorization: token  }}).pipe(take(1));
+    const result:any = await lastValueFrom(res$);
+    return result;
+}
 
   //----------------------------
   // Games

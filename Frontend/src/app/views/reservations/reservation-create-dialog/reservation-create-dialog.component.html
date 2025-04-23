@@ -1,11 +1,15 @@
-<h3 mat-dialog-title>Crear Reserva</h3>
-<mat-dialog-content>
-  <p>Cancha: {{data.court_name}}</p>
-  <p>Dia: {{data.day}}</p>
-  <p>Horario: {{data.slot_start}}-{{data.slot_end}}</p>
-</mat-dialog-content>
+<div class="contenedor">
+  <h3 mat-dialog-title>¿Confirma su reserva?</h3>
+  <hr />
+  <mat-dialog-content class="datos">
+    <p>Cancha: {{data.court_name}}</p>
+    <p>Dia: {{data.day | date:'dd/MM/yyyy' }}</p>
+    <p>Horario: {{formatSchedule(data.slot_start)}}hs - {{formatSchedule(data.slot_end)}}hs</p>
+  </mat-dialog-content>
+  <hr />
+  <mat-dialog-actions class="opciones" >
+      <button mat-button class="button" (click)="close()">Cancelar</button>
+      <button mat-button class="button"  cdkFocusInitial (click)="save()">Confirmar</button>
+  </mat-dialog-actions>
+</div>
 
-<mat-dialog-actions class="dialog-actions" >
-    <button mat-button mat-dialog-close class="button" (click)="close()">Close</button>
-    <button mat-button mat-dialog-close class="button"  cdkFocusInitial (click)="save()">Save</button>
-</mat-dialog-actions>

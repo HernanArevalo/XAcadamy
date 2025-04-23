@@ -1,4 +1,4 @@
-const User = require("../models/user");
+const { Role , User} = require("../models");
 
 const create = async (user, roleId) => {
   const newUser = await User.create({
@@ -17,4 +17,17 @@ const findUserByEmail = async (email) => {
   return user;
 };
 
-module.exports = { create, findUserByEmail };
+const findUserRoleByEmail = async (email) => {
+  const user = await User.findOne(
+    { 
+      where: { email },
+      include: {
+        model: Role,
+        attributes: ['name']
+      }
+    }
+  );
+  return user;
+};
+
+module.exports = { create, findUserByEmail, findUserRoleByEmail };

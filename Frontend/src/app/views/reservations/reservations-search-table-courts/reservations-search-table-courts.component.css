@@ -1,15 +1,20 @@
 .courts-layout{
     display: flex;
-    align-items: center;    
-    border-top: 1px solid #d0d0d0;       
-    margin-top: 0px;
-    padding: 1px;  
+    align-items: center;
 }
 
-.button{    
-    border-radius: 3px;
-    margin: 2px;    
-    height: 30px;
-    font-weight: normal;
-    color: black
-  }
+.button{
+    background-color: var(--light-green) !important;
+    color: var(--beige) !important;
+    font-size: 18px;
+    border-radius: 5px;
+    margin: 8px;
+    height: 35px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.button:hover{
+  color: var(--orange) !important;
+}
+

@@ -1,13 +1,30 @@
-
-.dialog-actions{
-
-    display: flex;
-    flex-direction: row;
-    justify-content: right;    
+.contenedor{
+  background-color: var(--orange);
+  border: 1px solid var(--beige);
+  border-radius: 30px;
 }
 
-.button{    
-    border-radius: 3px;
-    margin: 10px;    
+.datos{
+  margin-bottom: 20px;
+  color: var(--beige) !important;
+  font-size: 16px;
+}
+.opciones{
+  color: var(--beige) !important;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
 }
 
+.button{
+  background-color: var(--black) !important;
+  color: var(--beige) !important;
+  border-radius: 3px;
+  margin: 10px;
+}
+
+h3{
+  color: var(--beige) !important;
+  text-align: center;
+  font-size: 20px;
+}

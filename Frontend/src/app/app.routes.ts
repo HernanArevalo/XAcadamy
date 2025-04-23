@@ -36,10 +36,12 @@ export const routes: Routes = [
   {
     path: 'reservations/list',
     component: ReservationsListComponent,
+    canActivate: [authGuard]
   },
   {
     path: 'reservations/search',
     component: ReservationsSearchComponent,
+    canActivate: [authGuard]
   },
   {
     path:'',

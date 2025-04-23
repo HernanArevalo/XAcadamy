@@ -8,11 +8,12 @@ import {StoreService} from '../../../core/services/store/store.service';
 import {ReservationsSearchBarComponent} from '../reservations-search-bar/reservations-search-bar.component';
 import {ReservationsSearchTableCourtsComponent} from '../reservations-search-table-courts/reservations-search-table-courts.component';
 import {ReservationCreateDialogComponent} from '../reservation-create-dialog/reservation-create-dialog.component';
+import { Router } from '@angular/router';
 
 export interface SlotElement {
   id:number;
   slot_start : string;
-  slot_end : string;  
+  slot_end : string;
   free_courts : []
 
 }
@@ -25,33 +26,36 @@ export interface SlotElement {
   styleUrl: './reservations-search.component.css'
 })
 export class ReservationsSearchComponent {
-  
-  constructor(private dialog: MatDialog) {}
+
+  constructor(
+    private router: Router,
+    private dialog: MatDialog
+  ) {}
 
   private api = inject(ApiService);
   private store = inject(StoreService);// Remember last search parameters
 
-  items:SlotElement[] = [] ; 
-  
-  // ---------------------------   
+  items:SlotElement[] = [] ;
+
+  // ---------------------------
   // Al cargarse la pagina busca los slot y las todas las canchas que estan libres en esos slots
-  
+
   ngOnInit() {
 
-      //this.fetchItems({});  // Recordar la ultima busqueda desde la store    
+      //this.fetchItems({});  // Recordar la ultima busqueda desde la store
       let lastSearch = this.store.getReservationsSearchValues();
       if (lastSearch){
-        console.log("ReservationsSearch, ngOnInit fetchItems:", lastSearch);               
+        console.log("ReservationsSearch, ngOnInit fetchItems:", lastSearch);
 
         this.fetchItems({club:lastSearch.club,day:lastSearch.day.toISOString().substring(0,10)});
       }
 
   }
 
-  fetchItems(filters :object): void {  
+  fetchItems(filters :object): void {
 
     //this.store.setReservationsSearchValues(filters);
-   
+
     this.api.getReservationsSearch(filters).subscribe({
       next: (resp) => { this.items = resp.items.map( (e :any)=> ({...e.slot}))
                         console.log("ReservationsSearch, fetch next:", this.items.length)
@@ -60,14 +64,14 @@ export class ReservationsSearchComponent {
   }
 
   // Event comming from the Search Bar
-  handleSearchEvent(filters:object){  
-       console.log("ReservationsSearch, handleSearchEvent:",filters); 
+  handleSearchEvent(filters:object){
+       console.log("ReservationsSearch, handleSearchEvent:",filters);
 
       this.fetchItems(filters) ;
       //
     }
 
-   // Event comming from the Courts buttons 
+   // Event comming from the Courts buttons
    handleConfirmEvent(data:object) {
 
       const dialogConfig = new MatDialogConfig();
@@ -86,9 +90,33 @@ export class ReservationsSearchComponent {
       //this.dialog.open(ReservationCreateDialogComponent, dialogConfig);
       const dialogRef = this.dialog.open(ReservationCreateDialogComponent, dialogConfig);
 
-      dialogRef.afterClosed().subscribe(
-          data => console.log("Dialog output:", data)
-      ); 
+      dialogRef.afterClosed().subscribe( result => { if (result) this.onReservationCreate(data)  });
   }
-  
+
+  async onReservationCreate(data: any) {
+
+    console.log("onReservationCreate:");
+    //console.log("    data:", data);
+    //console.log("    keys:", Object.keys(data));
+     /*
+       "slot_id", "slot_start", "slot_end", "day", "free_courts", "court_id", "court_name", "club_id"
+     */
+
+   let reservation = {  day:data.day,  schedule_id:data.slot_id, court_id: data.court_id, club_id: data.club_id };
+   //console.log("    reservation:", reservation);
+   let response = await this.api.postReservationCreate(reservation);
+   //console.log("    response:", response);
+
+
+   // Mostrar mensaje de confirmacion  en un Snack bar
+   // https://material.angular.io/components/snack-bar/overview
+
+    //VER this.snackBar.open(response.message, "" ,{  duration: 1000});
+     this.router.navigate(['reservations/list'])
+
+   }
+
+   formatSchedule(time: string): string {
+    return time?.slice(0, 5) || '';
+  }
 }
