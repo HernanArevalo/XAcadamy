@@ -8,11 +8,9 @@ export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
 
   if(authService.isLogged()){
-    console.log("AUTENTICADO");
     return true;
   } else {
     router.navigate(['/session']);
-    console.log("NO AUTENTICADO");
     return false;
   }
 };
