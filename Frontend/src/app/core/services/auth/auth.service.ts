@@ -38,7 +38,6 @@ export class AuthService {
       .post(this.apiURL, { username, password })
       .pipe(take(1));
     const data: any = await lastValueFrom(res$);
-    console.log("RESPUESTA DATOS DE LA SESION: ",data)
     if (data.status == 200) {
       this.setSession(data);
     }

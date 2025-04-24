@@ -1,5 +1,5 @@
 .contenedor{
-  background-color: var(--orange);
+  background-color: var(--light-green);
   border: 1px solid var(--beige);
   border-radius: 30px;
 }

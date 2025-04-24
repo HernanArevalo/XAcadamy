@@ -38,6 +38,12 @@
   margin-bottom: 5px;
 }
 
+.boton-menu:hover{
+  .icono-menu{
+    color: var(--orange) !important;
+  }
+}
+
 .icono-menu{
   color: #000000;
 }
@@ -68,18 +74,6 @@
 /* Mostrar el menú cuando el checkbox está marcado */
 input[type="checkbox"]:checked ~ .dropdown-content {
   display: flex;
-}
-
-.boton-menu {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 48px;
-  width: 48px;
-  background-color: var(--beige);
-  border: 0;
-  border-radius: 5px;
-  cursor: pointer;
 }
 
 .boton-menu-material {
