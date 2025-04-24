@@ -43,20 +43,20 @@ export class RegisterComponent {
 
   async submitForm(form: NgForm) {
     const { firstname, lastname, phone, email, password } = this.userData;
-  
+
     if (!firstname || !lastname || !phone || !email || !password) {
       this.error = true;
       this.message = 'Todos los campos son obligatorios.';
       return;
     }
-  
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       this.error = true;
       this.message = 'El email no tiene un formato válido.';
       return;
     }
-  
+
     if (password.length < 6) {
       this.error = true;
       this.message = 'La contraseña debe tener al menos 6 caracteres.';
@@ -67,10 +67,10 @@ export class RegisterComponent {
       this.message = 'El teléfono debe contener solo números.';
       return;
     }
-  
+
     try {
       const res = await this.authService.registerUser(this.userData);
-  
+
       if (res.message === 'create user successful') {
         this.error = false;
         this.message = 'Usuario creado!';
@@ -87,7 +87,7 @@ export class RegisterComponent {
       console.error(err);
     }
   }
-  
+
 
   irLogin() {
     this.router.navigate(['/session']);

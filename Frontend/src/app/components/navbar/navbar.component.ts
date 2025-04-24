@@ -3,6 +3,7 @@ import {MatIconModule} from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '@/core/services';
 import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-navbar',
@@ -22,11 +23,30 @@ export class NavbarComponent {
 
 
   click_logout(): void {
-   this.authService.logout();
-   if (this.toggle?.nativeElement?.checked) {
-    this.toggle.nativeElement.checked = false;
-  }
-   this.router.navigate(['/session']);
+    Swal.fire({
+      title: '¿Cerrar sesión?',
+      icon: 'warning',
+      showConfirmButton: true,
+      showCancelButton: true,
+      cancelButtonText: 'Cancelar',
+      confirmButtonText: 'Confirmar',
+      confirmButtonColor: '#46962d',
+      allowOutsideClick: true,
+      showCloseButton: true,
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.authService.logout();
+        if (this.toggle?.nativeElement?.checked) {
+          this.toggle.nativeElement.checked = false;
+        }
+        this.router.navigate(['/session']);
+        Swal.fire(
+          '¡Hasta pronto!',
+          'Tu sesión fue finalizada.',
+          'success'
+        );
+      }
+    });
   }
 
   navigate(route: string):void{

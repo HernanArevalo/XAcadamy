@@ -3,7 +3,7 @@
     <div class="search-bar-row">
 
         <mat-form-field class="form-field">
-            <mat-label>Club</mat-label>
+            <mat-label>Seleccione un club...</mat-label>
             <mat-select  [(value)]="club">
               @for (c of clubs | keyvalue  ; track c) {
                 <mat-option [value]="c.value.id">
@@ -11,12 +11,12 @@
               }
             </mat-select>
           </mat-form-field>
-
+          <p>*Debe seleccionar un club</p>
 
 
 
           <mat-form-field class="form-field">
-            <mat-label>Dia</mat-label>
+            <mat-label>Día</mat-label>
             <input matInput [matDatepicker]="picker" [min]="today" [(ngModel)]="day">
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-datepicker #picker></mat-datepicker>
