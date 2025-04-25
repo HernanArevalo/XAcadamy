@@ -18,7 +18,7 @@ const app = express();
 const corsConfig = {
   credentials: true,
   origin: ["http://localhost:4200"],
-  methods: "HEAD,GET,POST,OPTIONS",
+  methods: "HEAD,GET,POST,PUT,DELETE,OPTIONS",
   maxAge: 1728000,
   //preflightContinue: false,  optionsSuccessStatus: 204
 };

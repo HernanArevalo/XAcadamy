@@ -111,10 +111,20 @@ const create = async (req, res)=>{
 
 }
 
-
+const reservationDelete = async (req, res) => {
+    try {
+      const reservationId = req.params.id;
+      await reservationService.deleteReservation(reservationId);
+      return res.status(200).json({status:200, message: "Delete reservation successful" });
+    } catch (error) {
+      const statusCode = error?.status || 500;
+      res.status(statusCode).json( error );
+    }
+};
 // Export of all methods as object 
 module.exports = { 
     list,
     search,
-    create
+    create,
+    reservationDelete
 }
