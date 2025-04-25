@@ -34,6 +34,10 @@ const Reservation = sequelize.define(
       type: DataTypes.INTEGER,
       allowNull: false,
     },
+    opponent_id: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+    },
   },
   { tableName: "Reservations", timestamps: false }
 );
