@@ -1,0 +1,132 @@
+/* Wrapper general */
+.wrapper {
+    width: 70%;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  /* Título centrado */
+  h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--light-green);
+  }
+  
+  /* ----------- Formulario agregar cancha ----------- */
+  mat-card {
+    background-color: #788a59;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: none;
+    margin-bottom: 30px;
+  }
+  
+  /* Inputs estilo Material */
+  mat-form-field.full-width {
+    width: 100%;
+    margin-bottom: 15px;
+    background-color: #e6e6e6;
+    border-radius: 8px;
+    padding: 0 8px;
+  }
+  
+  .mat-mdc-text-field-wrapper {
+    border-radius: 8px;
+  }
+  
+  /* Botón de agregar cancha */
+  button {
+    cursor: pointer;
+    background-color: var(--beige);
+    color: black;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-size: 14px;
+    border: none;
+    transition: background-color 0.3s ease;
+  }
+  /* Estilo para el botón cuando está deshabilitado */
+button:disabled {
+  cursor: not-allowed;  /* Cambiar el cursor para indicar que el botón no se puede usar */
+  background-color: #f0f0f0;  /* Cambiar el color de fondo cuando está deshabilitado */
+  color: #aaa;  /* Cambiar el color del texto para indicar que está deshabilitado */
+}
+  button:hover {
+    background-color: #dcd0af;
+  }
+  
+  button[type="button"]{
+    background-color: red;
+    margin: 4px;
+  }
+  /* ----------- Tabla de canchas ----------- */
+table.mat-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #f9f7ed; /* fondo claro como en la imagen */
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Fila del encabezado */
+  .mat-mdc-header-row {
+    background-color: #788a59; /* verde oliva */
+  }
+  
+  /* Celdas del encabezado */
+  .mat-mdc-header-cell {
+    color: #f9f7ed;
+    font-weight: bold;
+    text-align: center;
+    font-size: 16px;
+    padding: 14px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #444;
+  }
+  
+  /* Celdas del cuerpo */
+  .mat-mdc-row .mat-mdc-cell {
+    background-color: #f9f7ed;
+    text-align: center;
+    font-size: 15px;
+    padding: 14px;
+    border-top: 1px solid #ccc;
+  }
+  
+  /* Redondear bordes de las esquinas exteriores */
+  table.mat-table tr:first-child th:first-child {
+    border-top-left-radius: 12px;
+  }
+  
+  table.mat-table tr:first-child th:last-child {
+    border-top-right-radius: 12px;
+  }
+  
+  table.mat-table tr:last-child td:first-child {
+    border-bottom-left-radius: 12px;
+  }
+  
+  table.mat-table tr:last-child td:last-child {
+    border-bottom-right-radius: 12px;
+  }
+  
+  /* Hover */
+  .mat-mdc-row:hover .mat-mdc-cell {
+    background-color: #fff3e0;
+    color: #cc8c00;
+  }
+  
+  /* Eliminar fondo innecesario del wrapper si lo hay */
+  table.mat-table {
+    background-color: #f9f7ed;
+  }
+  /* Botón ícono (si aplica) */
+  .icon-button {
+    cursor: pointer;
+  }
+  
