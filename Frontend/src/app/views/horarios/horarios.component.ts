@@ -1,4 +1,5 @@
 import { ApiService, AuthService } from '@/core/services';
+import { AlertasService } from '@/core/services/alertas/alertas.service';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import {
@@ -39,7 +40,8 @@ export class HorariosComponent {
   dataSource = new MatTableDataSource(this.horariosPorAgregar);
   constructor(
     private apiService: ApiService,
-    private authService: AuthService
+    private authService: AuthService,
+    private alertasService: AlertasService
   ) {
     this.horarioForm = new FormGroup({
       slot_start: new FormControl('', Validators.required),
@@ -77,6 +79,7 @@ export class HorariosComponent {
     };
 
     this.horariosPorAgregar.push(horario);
+    this.alertasService.success('Horario agregado', '');
     this.dataSource.data = this.horariosPorAgregar; // Actualizar datasource
 
     this.horarioForm.reset();
@@ -94,10 +97,12 @@ export class HorariosComponent {
     this.apiService.createSchedule(payload).subscribe({
       next: (res) => {
         console.log('Todos los horarios enviados', res);
-        this.horariosPorAgregar = []; 
-        this.obtenerHorarios(); 
+        this.alertasService.success('¡Exito!', 'Se enviaron todos los horarios.');
+        this.horariosPorAgregar = [];
+        this.obtenerHorarios();
       },
       error: (err) => {
+        this.alertasService.error('¡Error!', 'No se enviaron todos los horarios.');
         console.error('Error al enviar horarios', err);
       },
     });
@@ -125,12 +130,14 @@ export class HorariosComponent {
         .subscribe({
           next: (res) => {
             console.log('Horario editado exitosamente', res);
+            this.alertasService.success('¡Exito!', 'Se modifico el horario.');
             this.obtenerHorarios();
             this.editIndex = null;
             this.editForm.reset();
           },
           error: (err) => {
             console.error('Error al editar el horario', err);
+            this.alertasService.error('¡Error!', 'No se pudo modificar el horario.');
           },
         });
     }
@@ -143,15 +150,18 @@ export class HorariosComponent {
         'No se puede eliminar el horario: ID no encontrado.',
         horario
       );
+      this.alertasService.error('¡Error!', 'No se pudo eliminar el horario.');
       return;
     }
     this.apiService.deleteSchedules(horario.id).subscribe({
       next: (res) => {
         console.log('Horario eliminado exitosamente', res);
         this.obtenerHorarios();
+        this.alertasService.success('¡Exito!', 'Se eliminó el horario.');
       },
       error: (err) => {
         console.error('Error al eliminar el horario', err);
+        this.alertasService.error('¡Error!', 'No se pudo eliminar el horario.');
       },
     });
   }

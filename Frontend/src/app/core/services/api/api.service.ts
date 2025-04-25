@@ -16,6 +16,7 @@ export class ApiService {
   private urlReservationsList = environment.apiUrl + 'reservations/list';
   private urlReservationsSearch = environment.apiUrl + 'reservations/search';
   private urlReservationsCreate = environment.apiUrl + 'reservations/create';
+  private urlReservationsDelete = environment.apiUrl + 'reservations/delete';
   private urlClubs = environment.apiUrl + 'clubs';
   private urlPlayers = environment.apiUrl + 'players';
   private urlCourtsClubs = environment.apiUrl + 'courts';
@@ -25,7 +26,7 @@ export class ApiService {
   private urlSchedules = environment.apiUrl + 'schedules';
   private urlSchedulesCreate = environment.apiUrl + 'schedules/create';
   private urlSchedulesSet = environment.apiUrl + 'schedules/update';
-  private urlSchedulesDelete = environment.apiUrl + 'schedules/delete'; 
+  private urlSchedulesDelete = environment.apiUrl + 'schedules/delete';
 
 
   constructor(private http: HttpClient  ) {}
@@ -53,6 +54,10 @@ export class ApiService {
     const result:any = await lastValueFrom(res$);
     return result;
 }
+
+  deleteReservation(id: number): Observable<any> {
+    return this.http.delete(this.urlReservationsDelete+`/${id}`, {  headers: this.getAuthHeaders()});
+  }
 
   //----------------------------
   // Games
@@ -122,7 +127,7 @@ export class ApiService {
     return this.http.post(this.urlSchedulesCreate,schedule,{  headers: this.getAuthHeaders()});
   }
   setSchedules(id: number, schedule: any): Observable<any> {
-    return this.http.put(this.urlSchedulesSet+`/${id}`, schedule,{  headers: this.getAuthHeaders()}); 
+    return this.http.put(this.urlSchedulesSet+`/${id}`, schedule,{  headers: this.getAuthHeaders()});
   }
   deleteSchedules(id: number): Observable<any> {
     return this.http.delete(this.urlSchedulesDelete+`/${id}`, {  headers: this.getAuthHeaders()});

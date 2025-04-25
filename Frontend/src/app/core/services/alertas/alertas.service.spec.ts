@@ -1,13 +1,12 @@
 import { TestBed } from '@angular/core/testing';
+import { AlertasService } from './alertas.service';
 
-import { MisReservasService } from './mis-reservas.service';
-
-describe('MisReservasService', () => {
-  let service: MisReservasService;
+describe('AlertasService', () => {
+  let service: AlertasService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(MisReservasService);
+    service = TestBed.inject(AlertasService);
   });
 
   it('should be created', () => {
