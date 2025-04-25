@@ -3,6 +3,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { CommonModule } from '@angular/common';
 import Swal from 'sweetalert2';
+import { AlertasService } from '@/core/services/alertas/alertas.service';
 
 export interface ReservationElement {
   id: number;
@@ -30,6 +31,10 @@ export class ReservationsListTableComponent implements AfterViewInit {
     'game_state',
     'acciones'
   ];
+
+   constructor(
+      private alertasService : AlertasService
+    ){}
 
   dataSource = new MatTableDataSource<ReservationElement>();
 
@@ -66,22 +71,9 @@ export class ReservationsListTableComponent implements AfterViewInit {
 
 
   cancelarReserva(reserva: any): void {
-    Swal.fire({
-      title: '¿Querés cancelar este turno?',
-      icon: 'warning',
-      showConfirmButton: true,
-      confirmButtonText: 'Confirmar',
-      confirmButtonColor: '#46962d',
-      allowOutsideClick: true,
-      showCloseButton: true,
-    }).then((result) => {
+    this.alertasService.warning('¿Seguro quiere cancelar este turno?', '').then((result) => {
       if (result.isConfirmed) {
-        console.log('Reserva cancelada:', reserva);
-        Swal.fire(
-          'Cancelado',
-          'Tu turno fue cancelado correctamente.',
-          'success'
-        );
+        this.alertasService.success('¡Turno cancelado!', 'Su turno fue cancelado correctamente.');
       }
     });
   }

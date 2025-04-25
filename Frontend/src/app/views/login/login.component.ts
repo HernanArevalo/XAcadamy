@@ -6,6 +6,8 @@ import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
 import { AuthService } from '@/core/services';
 import { HeaderComponent } from '@/components';
+import Swal from 'sweetalert2';
+import { AlertasService } from '@/core/services/alertas/alertas.service';
 
 
 @Component({
@@ -24,19 +26,19 @@ export class LoginComponent {
 
   constructor(
     private router : Router,
-    private authService : AuthService
+    private authService : AuthService,
+    private alertasService : AlertasService
   ){}
 
   async submitForm(form: NgForm) {
     if(form.valid){
       let res = await this.authService.loginUser(form.value.username,form.value.password);
 
-      if (res.status == 200) {
-       this.error=false;
-       this.message = 'Login Exitoso!';
-       setTimeout(()=>{ this.router.navigate(['/reservations/list'])}, 300);
-       }else
-        this.message = 'Error al intentar loguearse.';
+      if (res.status == 200){
+        this.alertasService.success('¡Bienvenido!', 'Login exitoso.');
+        setTimeout(()=>{ this.router.navigate(['/reservations/list'])}, 300);
+      }else
+        this.alertasService.error('¡No se pudo iniciar sesión!', 'Verifique sus credenciales.');
     }
   }
 

@@ -4,11 +4,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-
 import { HeaderComponent } from '@/components';
 import { AuthService } from '@/core/services';
 import { registerUser } from '@/core/model';
-import { stringify } from 'node:querystring';
+import Swal from 'sweetalert2';
+import { AlertasService } from '@/core/services/alertas/alertas.service';
 
 @Component({
   selector: 'app-register',
@@ -37,7 +37,7 @@ export class RegisterComponent {
   constructor(
     //private userService: UserService,
     private authService: AuthService,
-
+    private alertasService: AlertasService,
     private router: Router
   ) {}
 
@@ -73,13 +73,12 @@ export class RegisterComponent {
 
       if (res.message === 'create user successful') {
         this.error = false;
-        this.message = 'Usuario creado!';
+        this.alertasService.success('¡Éxito!', 'Creación de usuario exitoso.');
         setTimeout(() => {
-          this.router.navigate(['/login']);
+          this.router.navigate(['/session']);
         }, 300);
       } else {
-        this.error = true;
-        this.message = 'Error al intentar registrarse.';
+        this.alertasService.error('¡Error!', 'Error al intentar crear el usuario.');
       }
     } catch (err) {
       this.error = true;

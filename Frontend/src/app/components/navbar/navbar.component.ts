@@ -30,7 +30,7 @@ export class NavbarComponent {
       showCancelButton: true,
       cancelButtonText: 'Cancelar',
       confirmButtonText: 'Confirmar',
-      confirmButtonColor: '#46962d',
+      confirmButtonColor: '#778859',
       allowOutsideClick: true,
       showCloseButton: true,
     }).then((result) => {
@@ -40,13 +40,23 @@ export class NavbarComponent {
           this.toggle.nativeElement.checked = false;
         }
         this.router.navigate(['/session']);
-        Swal.fire(
-          '¡Hasta pronto!',
-          'Tu sesión fue finalizada.',
-          'success'
-        );
+        Swal.fire({
+          title:  '¡Hasta pronto!',
+          text:  'Su sesión fue finalizada.',
+          icon: 'success',
+          confirmButtonText: 'Aceptar',
+          confirmButtonColor: '#778859'
+        });
       }
     });
+  }
+
+  isAdmin(){
+    const res = this.authService.getUserData()
+    if(res && res.role_id == 30){
+      return true
+    };
+    return false
   }
 
   navigate(route: string):void{

@@ -13,7 +13,7 @@ import {
 @Component({
   selector: 'app-reservation-create-dialog',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatDialogActions, MatDialogClose, MatDialogTitle, MatDialogContent],
+  imports: [CommonModule, MatButtonModule, MatDialogActions, MatDialogTitle, MatDialogContent],
   templateUrl: './reservation-create-dialog.component.html',
   styleUrl: './reservation-create-dialog.component.css'
 })
@@ -26,7 +26,7 @@ export class ReservationCreateDialogComponent {
   formatSchedule(time: string): string {
     return time?.slice(0, 5) || '';
   }
-  
+
   save() {
     // Llamar al api.CreateReservation(this.data);
     // if error show
