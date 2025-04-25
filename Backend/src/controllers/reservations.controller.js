@@ -37,6 +37,10 @@ const list = async (req, res)=>{
               ELSE 'Asignado'
               END
               AS opponent_state,
+              ARRAY(SELECT row_to_json(r)
+                      FROM (SELECT user_id id, user_name name
+                            FROM  opponents
+                            WHERE res.id= opponents.reservation_id  ) r ) as opponents,
               res.opponent_id                 
                FROM "Reservations" res where user_id=$userid ORDER BY  day,schedule_slot,club_name,court_name) r ;`
 

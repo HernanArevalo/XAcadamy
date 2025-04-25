@@ -4,8 +4,9 @@
 const db = require('../database');
 const { QueryTypes } = require("sequelize");
 
-var {Reservation} = require('../models')
-
+var {Reservation} = require('../models') //Singular en el final
+var {Opponents} = require('../models')
+var {User} = require('../models')  //Singular en el final
 
 
 // Lista los juegos donde soy oponente, user_opponent_id=$userid
@@ -17,12 +18,14 @@ const list = async (req, res)=>{
     console.log(" list by user:",userid);
 
     const sql=`SELECT row_to_json(r) game FROM (
-        SELECT  id,day,
-                (SELECT concat(firstname,' ',lastname) FROM "Users" users where  res.user_id = users.id ) user_name, 
-                (SELECT concat(to_char(slot_start,'HH24:MI:SS'),'-',to_char(slot_end,'HH24:MI:SS')) FROM "Schedules" schedules where  res.schedule_id = schedules.id ) schedule_slot,              
-                (SELECT name FROM "Clubs" clubs where  res.club_id = clubs.id ) club_name, 
-                (SELECT name FROM "Courts" courts where  res.court_id = courts.id ) court_name                               
-                 FROM "Reservations" res WHERE opponent_id=$userid ORDER BY  day,schedule_slot,club_name,court_name) r ;`
+      SELECT   day,
+              (SELECT concat(firstname,' ',lastname) FROM "Users" users where  users.id = res.user_id ) user_name, 
+              (SELECT concat(to_char(slot_start,'HH24:MI:SS'),'-',to_char(slot_end,'HH24:MI:SS')) FROM "Schedules" schedules where  schedules.id = res.schedule_id ) schedule_slot,              
+              (SELECT name FROM "Clubs" clubs where  clubs.id = res.club_id   ) club_name, 
+              (SELECT name FROM "Courts" courts where courts.id = res.court_id  ) court_name,
+               status
+               FROM opponents opp, "Reservations" res WHERE res.id=opp.reservation_id AND opp.user_id=$userid ORDER BY  day,schedule_slot,club_name,court_name) r ;`                 
+
 
                  
 
@@ -82,24 +85,64 @@ const search = async (req, res)=>{
         res.json({status:200,items:result});
                    
 } 
+ // Para cargar un oponente en un juego
+ // curl -X POST http://localhost:3000/games/create -H 'Content-Type: application/json'  -d '{"reservation_id":1}'
+
+ const new_opponent = async (req, res)=>{ 
 
 
-// Setea el  opponent_id en una reserva
-const update_opponent= async (req, res)=>{ 
+  // Habria que verificar que no exista, para evitar duplicados
 
-  const id = req.body.reservation_id  
-  var opponent_id = req.body.opponent_id 
-  console.log("update_opponent:",opponent_id);
-  //if (req.body.opponent_id !=null && req.body.opponent_id != -1){
+ try {
+   const reservation_id = req.body.reservation_id
+   let user_id = req.auth.userid     
+   var user = await User.findByPk( user_id )
+   
+   let user_name= user.firstname+' '+user.lastname;
 
-  if (req.body.opponent_id==0){
-  opponent_id = req.auth && req.auth.userid ? req.auth.userid : 0;
+   console.log("new_opponent:",{reservation_id,user_id,user_name});
+
+   await Opponents.create({reservation_id,user_id,user_name,status:"Pendiente"});  
+   res.json({status:200,  message:"Object was created"});    
+
+ } catch (error) {
+   res.status(400).json({ error });
  }
 
- 
-  var reservation = await Reservation.findByPk( id )
+   
+   
 
- // console.log("update_opponent:",reservation);
+}
+
+// Setea el  opponent_id en una reserva 
+// y setea "Confirmado" en la tabla opponentes
+// 
+const update_opponent= async (req, res)=>{ 
+
+  const reservation_id = req.body.reservation_id  
+  var opponent_id = req.body.opponent_id 
+  console.log("update_opponent to:",opponent_id);
+
+   // Actualizo el status en la tabla oponente 
+   if (opponent_id>0){
+    // Setear el status de todos en "Pendiente"
+    await Opponents.update(
+      { status: 'Pendiente' },
+      { where: { reservation_id }, },
+    );
+
+    // Setear el elegido en "Confirmado"
+    var opponent = await Opponents.findOne({ where: { reservation_id, user_id: opponent_id } }); 
+    //console.log("opponent:",opponent)
+    opponent.status = "Confirmado"
+    await opponent.save({ fields: ['status'] });
+  
+
+  }
+
+  // Actualizo la reserva
+  var reservation = await Reservation.findByPk( reservation_id )
+   // console.log("update_opponent:",reservation);
 
   if (reservation==null){
       //console.log("result: null");
@@ -120,6 +163,7 @@ const update_opponent= async (req, res)=>{
 module.exports = { 
     list,
     search,    
+    new_opponent,
     update_opponent
 }
 

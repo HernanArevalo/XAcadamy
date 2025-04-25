@@ -7,6 +7,7 @@ const Club = require("./club");
 const Court = require("./court");
 const Schedule = require("./schedule");
 const Reservation = require("./reservation");
+const Opponents = require('./opponents.model.js');
  
 // Definir relaciones después de importar todo
 Role.hasMany(User, { foreignKey: "role_id" });
@@ -33,4 +34,5 @@ module.exports = {
   Court,
   Schedule,
   Reservation,
+  Opponents
 };

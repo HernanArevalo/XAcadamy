@@ -3,7 +3,7 @@ const { celebrate, Joi, Segments } = require('celebrate');
 //------------------------------------
 
 const reservation_id = Joi.number().required();
-const opponent_id = Joi.number().required();
+const opponent_id = Joi.number().required().allow(null);
 
 //------------------------------------
 
