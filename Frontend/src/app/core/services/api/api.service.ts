@@ -18,6 +18,14 @@ export class ApiService {
   private urlReservationsCreate = environment.apiUrl + 'reservations/create';
   private urlClubs = environment.apiUrl + 'clubs';
   private urlPlayers = environment.apiUrl + 'players';
+  private urlCourtsClubs = environment.apiUrl + 'courts';
+  private urlCourtCreate = environment.apiUrl + 'courts/create';
+  private urlCourtSet = environment.apiUrl + 'courts/update';
+  private urlCourtDelete = environment.apiUrl + 'courts/delete';
+  private urlSchedules = environment.apiUrl + 'schedules';
+  private urlSchedulesCreate = environment.apiUrl + 'schedules/create';
+  private urlSchedulesSet = environment.apiUrl + 'schedules/update';
+  private urlSchedulesDelete = environment.apiUrl + 'schedules/delete'; 
 
 
   constructor(private http: HttpClient  ) {}
@@ -85,5 +93,39 @@ export class ApiService {
     return this.http.get(this.urlClubs,{  headers: this.getAuthHeaders()});
   }
 
+  //----------------------------
+  // Courts Clubs
+  //----------------------------
+  getCourtsClubs(): Observable<any> {
+    return this.http.get(this.urlCourtsClubs,{  headers: this.getAuthHeaders()});
+  }
 
+  createCourtClub(court: any): Observable<any> {
+    return this.http.post(this.urlCourtCreate,court,{  headers: this.getAuthHeaders()});
+  }
+
+  setCourtClub(id: number, court: any): Observable<any> {
+    return this.http.put(this.urlCourtSet+`/${id}`, court,{  headers: this.getAuthHeaders()});
+  }
+  deleteCourtClub(id: number): Observable<any> {
+    return this.http.delete(this.urlCourtDelete+`/${id}`, {  headers: this.getAuthHeaders()});
+  }
+
+  //----------------------------
+  // Schedules Clubs
+  //----------------------------
+
+  getSchedules(): Observable<any> {
+    return this.http.get(this.urlSchedules,{  headers: this.getAuthHeaders()});
+  }
+  createSchedule(schedule: any): Observable<any> {
+    return this.http.post(this.urlSchedulesCreate,schedule,{  headers: this.getAuthHeaders()});
+  }
+  setSchedules(id: number, schedule: any): Observable<any> {
+    return this.http.put(this.urlSchedulesSet+`/${id}`, schedule,{  headers: this.getAuthHeaders()}); 
+  }
+  deleteSchedules(id: number): Observable<any> {
+    return this.http.delete(this.urlSchedulesDelete+`/${id}`, {  headers: this.getAuthHeaders()});
+  }
 }
+
