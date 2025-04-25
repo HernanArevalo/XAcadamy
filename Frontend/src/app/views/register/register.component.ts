@@ -4,11 +4,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-
 import { HeaderComponent } from '@/components';
 import { AuthService } from '@/core/services';
 import { registerUser } from '@/core/model';
-import { stringify } from 'node:querystring';
+import Swal from 'sweetalert2';
+import { AlertasService } from '@/core/services/alertas/alertas.service';
 
 @Component({
   selector: 'app-register',
@@ -37,26 +37,26 @@ export class RegisterComponent {
   constructor(
     //private userService: UserService,
     private authService: AuthService,
-
+    private alertasService: AlertasService,
     private router: Router
   ) {}
 
   async submitForm(form: NgForm) {
     const { firstname, lastname, phone, email, password } = this.userData;
-  
+
     if (!firstname || !lastname || !phone || !email || !password) {
       this.error = true;
       this.message = 'Todos los campos son obligatorios.';
       return;
     }
-  
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       this.error = true;
       this.message = 'El email no tiene un formato válido.';
       return;
     }
-  
+
     if (password.length < 6) {
       this.error = true;
       this.message = 'La contraseña debe tener al menos 6 caracteres.';
@@ -67,19 +67,18 @@ export class RegisterComponent {
       this.message = 'El teléfono debe contener solo números.';
       return;
     }
-  
+
     try {
       const res = await this.authService.registerUser(this.userData);
-  
+
       if (res.message === 'create user successful') {
         this.error = false;
-        this.message = 'Usuario creado!';
+        this.alertasService.success('¡Éxito!', 'Creación de usuario exitoso.');
         setTimeout(() => {
-          this.router.navigate(['/login']);
+          this.router.navigate(['/session']);
         }, 300);
       } else {
-        this.error = true;
-        this.message = 'Error al intentar registrarse.';
+        this.alertasService.error('¡Error!', 'Error al intentar crear el usuario.');
       }
     } catch (err) {
       this.error = true;
@@ -87,7 +86,7 @@ export class RegisterComponent {
       console.error(err);
     }
   }
-  
+
 
   irLogin() {
     this.router.navigate(['/session']);

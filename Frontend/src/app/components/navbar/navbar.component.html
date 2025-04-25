@@ -16,17 +16,17 @@
         <mat-icon>person</mat-icon>
         <span class="detalle-menu">Perfil</span>
       </a>
-      <a (click)="navigate('/reservations/list')" class="boton-menu-material"> <!--VER /mis-reservas-->
+      <a *ngIf="isAdmin()" (click)="navigate('/miclub')" class="boton-menu-material">
+        <mat-icon>sports_tennis</mat-icon>
+        <span class="detalle-menu">Mi club</span>
+      </a>
+      <a (click)="navigate('/reservations/list')" class="boton-menu-material">
         <mat-icon>event</mat-icon>
         <span class="detalle-menu">Mis Turnos</span>
       </a>
-      <a (click)="navigate('/reservations/search')" class="boton-menu-material"> <!--VER /reserva-->
+      <a (click)="navigate('/reservations/search')" class="boton-menu-material">
         <mat-icon>add</mat-icon>
         <span class="detalle-menu">Reservar</span>
-      </a>
-      <a (click)="navigate('/miclub')" class="boton-menu-material"> <!--VER /canchas admin-->
-        <mat-icon>sports_tennis</mat-icon>
-        <span class="detalle-menu">Mi club</span>
       </a>
       <a (click)="click_logout()" class="boton-menu-material">
         <mat-icon>logout</mat-icon>

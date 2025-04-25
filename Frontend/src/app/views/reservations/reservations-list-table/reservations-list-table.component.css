@@ -8,7 +8,7 @@
   }
 
   .mat-mdc-row .mat-mdc-cell {
-    text-align: center;
+    /*text-align: center;*/
     font-size: 15px;
     border-top: 1px solid #2e2e2e;
     border-bottom: 1px solid #2e2e2e;
@@ -27,7 +27,7 @@
   }
 
   .mat-mdc-header-row .mat-mdc-header-cell{
-    text-align: center;
+    /*text-align: center;*/
     font-size: 17px;
     height: 50px !important;
     background-color: var(--light-green);
@@ -41,4 +41,17 @@
     height:  30px !important;
   }
 
+  .button{
+    border-radius: 5px;
+    background-color: var(--light-orange) !important;
+    color: black !important;
+    font-size: 17px;
+    font-weight: 500;
+    max-width: 100%;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
 
+  .button:hover:enabled {
+    background-color: var(--orange) !important;
+  }
