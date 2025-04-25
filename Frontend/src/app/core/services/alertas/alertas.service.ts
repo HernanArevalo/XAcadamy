@@ -39,5 +39,18 @@ export class AlertasService {
     });
   }
 
+  confirmLogout() {
+    return Swal.fire({
+      title: '¿Cerrar sesión?',
+      icon: 'warning',
+      showConfirmButton: true,
+      showCancelButton: true,
+      cancelButtonText: 'Cancelar',
+      confirmButtonText: 'Confirmar',
+      confirmButtonColor: '#778859',
+      allowOutsideClick: true,
+      showCloseButton: true
+    });
+  }
 
 }

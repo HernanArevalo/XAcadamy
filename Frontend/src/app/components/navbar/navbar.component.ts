@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '@/core/services';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
+import { AlertasService } from '@/core/services/alertas/alertas.service';
 
 @Component({
   selector: 'app-navbar',
@@ -16,6 +17,7 @@ export class NavbarComponent {
   @ViewChild('toggle') toggle!: ElementRef<HTMLInputElement>;
   private authService = inject(AuthService);
   private router = inject(Router);
+  private alertasService = inject(AlertasService);
 
   isLogged(): boolean {
     return this.authService.isLogged()};
@@ -23,30 +25,14 @@ export class NavbarComponent {
 
 
   click_logout(): void {
-    Swal.fire({
-      title: '¿Cerrar sesión?',
-      icon: 'warning',
-      showConfirmButton: true,
-      showCancelButton: true,
-      cancelButtonText: 'Cancelar',
-      confirmButtonText: 'Confirmar',
-      confirmButtonColor: '#778859',
-      allowOutsideClick: true,
-      showCloseButton: true,
-    }).then((result) => {
+    this.alertasService.confirmLogout().then((result) => {
       if (result.isConfirmed) {
         this.authService.logout();
         if (this.toggle?.nativeElement?.checked) {
           this.toggle.nativeElement.checked = false;
         }
+        this.alertasService.success('Hasta pronto', 'Su sesión ha finalizado.')
         this.router.navigate(['/session']);
-        Swal.fire({
-          title:  '¡Hasta pronto!',
-          text:  'Su sesión fue finalizada.',
-          icon: 'success',
-          confirmButtonText: 'Aceptar',
-          confirmButtonColor: '#778859'
-        });
       }
     });
   }

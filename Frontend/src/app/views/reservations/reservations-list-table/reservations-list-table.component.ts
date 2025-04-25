@@ -2,8 +2,8 @@ import { Component, Input, ViewChild, AfterViewInit } from '@angular/core';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { CommonModule } from '@angular/common';
-import Swal from 'sweetalert2';
 import { AlertasService } from '@/core/services/alertas/alertas.service';
+import { ApiService } from '@/core/services';
 
 export interface ReservationElement {
   id: number;
@@ -32,15 +32,17 @@ export class ReservationsListTableComponent implements AfterViewInit {
     'acciones'
   ];
 
-   constructor(
-      private alertasService : AlertasService
-    ){}
+  constructor(
+    private alertasService : AlertasService,
+    private apiService: ApiService
+  ){}
 
   dataSource = new MatTableDataSource<ReservationElement>();
 
   @ViewChild(MatSort) sort!: MatSort;
 
   private _data: ReservationElement[] = [];
+  private itemsNuevos: ReservationElement[] = [];
 
   @Input() set data(data: ReservationElement[]) {
     this._data = data;
@@ -50,6 +52,8 @@ export class ReservationsListTableComponent implements AfterViewInit {
     }));
 
   }
+
+
 
   ngAfterViewInit() {
     this.dataSource.sort = this.sort;
@@ -69,17 +73,34 @@ export class ReservationsListTableComponent implements AfterViewInit {
     return hoy.getTime() <= unDiaAntes.getTime() || hoy.getTime() >= unDiaAntes.getTime() && hoy.getTime() < reservaDate.getTime() ;
   }
 
-
   cancelarReserva(reserva: any): void {
     this.alertasService.warning('¿Seguro quiere cancelar este turno?', '').then((result) => {
       if (result.isConfirmed) {
-        this.alertasService.success('¡Turno cancelado!', 'Su turno fue cancelado correctamente.');
+        this.apiService.deleteReservation(reserva.id).subscribe({
+          next: () => {
+            this.alertasService.success('¡Cancelado!', 'Su turno fue dado de baja.');
+            //this.turnosActualizados() terminar de implementar
+          },
+          error: (err) => console.error(err)
+        });
       }
     });
   }
 
-
   clickedRow(row: ReservationElement): void {
     console.log('click:', row);
   }
+
+  turnosActualizados(): void {
+    this.apiService.getReservationsList().subscribe({
+      next: (resp) => {
+        this.itemsNuevos = resp.items;
+        console.log("ITEMS: ",this.itemsNuevos);
+        this.dataSource.data = this.itemsNuevos.map((d: ReservationElement) => ({
+          ...d,
+        }));
+      }
+    });
+  }
+
 }

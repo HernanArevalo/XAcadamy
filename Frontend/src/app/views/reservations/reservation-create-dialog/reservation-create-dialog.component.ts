@@ -9,6 +9,7 @@ import {
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle } from '@angular/material/dialog';
+import { AlertasService } from '@/core/services/alertas/alertas.service';
 
 @Component({
   selector: 'app-reservation-create-dialog',
@@ -19,6 +20,9 @@ import {
 })
 export class ReservationCreateDialogComponent {
 
+  constructor(
+    private alertasService : AlertasService
+  ){}
   readonly dialogRef = inject(MatDialogRef<ReservationCreateDialogComponent>);
 
   data = inject(MAT_DIALOG_DATA);
@@ -28,10 +32,7 @@ export class ReservationCreateDialogComponent {
   }
 
   save() {
-    // Llamar al api.CreateReservation(this.data);
-    // if error show
-    // if ok close
-
+    this.alertasService.success('¡Turno reservado!', 'Reserva de turno exitoso.');
     this.dialogRef.close(true);
   }
 
