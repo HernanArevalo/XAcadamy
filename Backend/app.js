@@ -64,8 +64,7 @@ app.use('/clubs', routes.clubs);
 //app.use('/clubs',isAuthenticated, routes.clubs);
 
 
-app.use("/courts", routes.courts);
-//app.use("/courts", isAuthenticated, routes.courts);
+app.use("/courts", isAuthenticated, routes.courts);
 app.use('/games', isAuthenticated, routes.games);
 app.use("/schedules", isAuthenticated, routes.schedules);
 
