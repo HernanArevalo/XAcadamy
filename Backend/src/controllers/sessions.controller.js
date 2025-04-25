@@ -47,16 +47,6 @@ const create = async (req, res) => {
 
 const createUser = async (req, res) => {
   try {
-    const errors = validationResult(req);
-
-    //if error validator contain error
-    if (!errors.isEmpty()) {
-      return res.status(400).json({
-        message: "Validator error",
-        error: errors.array().map((error) => error.msg),
-      });
-    }
-
     const { firstname, lastname, email, password, phone } = req.body;
     const user = {
       firstname,

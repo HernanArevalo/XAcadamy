@@ -12,6 +12,7 @@ var {validator} = require('../middlewares');
 
 router.post('/', validator.sessionNew, controller.create);
 
+router.post('/registerUser', validator.newUser, controller.createUser);
 
 
 module.exports = router;  
