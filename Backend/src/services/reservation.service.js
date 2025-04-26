@@ -1,3 +1,4 @@
+const { clubProvider } = require("../providers");
 const provider = require("../providers/reservation.provider");
 
 const createReservation = async (data) => {
@@ -14,4 +15,33 @@ const deleteReservation = async (reservationId) => {
   await provider.deleteReservationById(reservationId);
 };
 
-module.exports = { createReservation, deleteReservation };
+const listReservationManager = async (court_id, day, userId ) => {
+    //user club?
+    const userClub = await clubProvider.findUserClub(userId);
+    if (!userClub) {
+      throw { status: 400, message: "the user does not have a club" };
+    }
+    //reservation club?
+    const reservationClub = await provider.findReservationByClub(userClub.id);
+    if (reservationClub.length === 0) {
+      throw { status: 400, message: "the user does not have a reservations" };
+    }
+
+    let filtered = reservationClub;
+    
+    if (court_id) {
+      filtered = filtered.filter(r => r.court_id === parseInt(court_id));
+    }
+
+    if (day) {
+      filtered = filtered.filter(r => {
+        return r.day === day;
+      });
+    }
+
+    return filtered;
+  
+
+};
+
+module.exports = { createReservation, deleteReservation, listReservationManager };

@@ -130,10 +130,23 @@ const reservationDelete = async (req, res) => {
       res.status(statusCode).json( error );
     }
 };
+
+const getReservationManager = async (req, res) => {
+  try {
+    const userId = req.auth.userid;
+    const { court_id, day} = req.query;
+    const reservations = await reservationService.listReservationManager(court_id, day, userId);
+    return res.status(200).json({status:200, message: "Reservations by club", data: reservations });
+  } catch (error) {
+    const statusCode = error?.status || 500;
+    res.status(statusCode).json( error );
+  }
+};
 // Export of all methods as object 
 module.exports = { 
     list,
     search,
     create,
-    reservationDelete
+    reservationDelete,
+    getReservationManager
 }

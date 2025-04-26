@@ -7,7 +7,6 @@ const routes = require("./src/routes");
 
 const { isCelebrateError } = require('celebrate');
 const {isAuthenticated} = require('./src/middlewares');
-const userRouter = require("./src/routes/user.routes");
 
 const app = express();
 
@@ -66,6 +65,7 @@ app.use('/clubs',isAuthenticated, routes.clubs);
 
 
 //app.use("/courts", routes.courts);
+
 app.use("/courts", isAuthenticated, routes.courts);
 app.use('/games', isAuthenticated, routes.games);
 app.use("/schedules", isAuthenticated, routes.schedules);
