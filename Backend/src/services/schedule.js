@@ -17,21 +17,28 @@ const createSchedule = async (userId, schedules) => {
     //validar que no se creen schedules en los mismo horarios
     const scheduleExist = await scheduleProvider.findSchedule(userClub.id);
 
-    //convertimos en strings para comparar fácil
-    const existingSet = new Set(
-        scheduleExist.map(s => `${s.slot_start}-${s.slot_end}`)
-    );
+    //validacion dos horarios se pisan
+      const isOverlapping = (startA, endA, startB, endB) => {
+        return (startA < endB) && (startB < endA);
+    };
 
-    //verificamos si alguno de los nuevos ya existe
-    for (const s of schedules) {
-        const key = `${s.slot_start}-${s.slot_end}`;
-        if (existingSet.has(key)) {
-            throw {
-                status: 400,
-                message: `duplicate schedule: ${s.slot_start} - ${s.slot_end}`
-            };
+    for (const newSchedule of schedules) {
+        const newStart = newSchedule.slot_start;
+        const newEnd = newSchedule.slot_end;
+
+        for (const existing of scheduleExist) {
+            const existStart = existing.slot_start;
+            const existEnd = existing.slot_end;
+
+            if (isOverlapping(newStart, newEnd, existStart, existEnd)) {
+                throw {
+                    status: 400,
+                    message: `Conflicting schedule: ${newStart} - ${newEnd} overlaps with existing ${existStart} - ${existEnd}`
+                };
+            }
         }
     }
+
     
     const schedulesToInsert = schedules.map(schedule => ({
         slot_start: schedule.slot_start,
