@@ -22,7 +22,7 @@ const listReservationManager = async (court_id, day, userId ) => {
       throw { status: 400, message: "the user does not have a club" };
     }
     //reservation club?
-    const reservationClub = await provider.findReservationByClub(userClub.id);
+    const reservationClub = await provider.findReservationByClubManager(userClub.id);
     if (reservationClub.length === 0) {
       throw { status: 400, message: "the user does not have a reservations" };
     }

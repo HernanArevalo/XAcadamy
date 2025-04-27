@@ -25,6 +25,7 @@ Schedule.belongsTo(Club, { foreignKey: "club_id" });
 Reservation.belongsTo(User, { foreignKey: "user_id", onDelete: "CASCADE" });
 Reservation.belongsTo(Court, { foreignKey: "court_id", onDelete: "CASCADE" });
 Reservation.belongsTo(Club, { foreignKey: "club_id", onDelete: "CASCADE" });
+Reservation.belongsTo(Schedule, { foreignKey: "schedule_id" });
 
 module.exports = {
   

@@ -1,4 +1,4 @@
-const {Reservation} = require("../models");
+const {Reservation, User, Schedule} = require("../models");
 
 const createReservation = async (data) => {
   const newElement = await Reservation.create(data) 
@@ -9,7 +9,21 @@ const findReservationByClub = async (clubId) => {
   const reservations = await Reservation.findAll({where: {club_id: clubId}});
   return reservations;
 };
-
+const findReservationByClubManager = async (clubId) => {
+  const reservations = await Reservation.findAll({
+    where: { club_id: clubId },
+    include: [
+      {
+        model: User,
+        attributes: ["id", "firstname", "lastname", "email", "phone"]
+      },
+      {
+        model: Schedule,
+      }
+    ]
+  });
+  return reservations;
+};
 const findReservationByCourt = async (courtId) => {
   const reservations = await Reservation.findAll({where: {court_id: courtId}});
   return reservations;
@@ -52,5 +66,6 @@ module.exports = {
   deleteReservationBySchedule, 
   findReservationBySchedule, 
   deleteReservationById, 
-  findReservationById
+  findReservationById,
+  findReservationByClubManager
 };
