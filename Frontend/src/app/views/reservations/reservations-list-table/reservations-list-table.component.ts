@@ -79,7 +79,7 @@ export class ReservationsListTableComponent implements AfterViewInit {
         this.apiService.deleteReservation(reserva.id).subscribe({
           next: () => {
             this.alertasService.success('¡Cancelado!', 'Su turno fue dado de baja.');
-            //this.turnosActualizados() terminar de implementar
+            this.turnosActualizados();
           },
           error: (err) => console.error(err)
         });
@@ -95,12 +95,18 @@ export class ReservationsListTableComponent implements AfterViewInit {
     this.apiService.getReservationsList().subscribe({
       next: (resp) => {
         this.itemsNuevos = resp.items;
-        console.log("ITEMS: ",this.itemsNuevos);
-        this.dataSource.data = this.itemsNuevos.map((d: ReservationElement) => ({
-          ...d,
+        console.log("ITEMS: ", this.itemsNuevos);
+        this.dataSource.data = this.itemsNuevos.map((d: any) => ({
+          ...d.reservation,
+          fecha: d.reservation.day
         }));
+      },
+      error: (err) => {
+        console.error('Error al actualizar turnos', err);
+        this.alertasService.error('Error', 'No se pudieron actualizar los turnos.');
       }
     });
   }
+  
 
 }

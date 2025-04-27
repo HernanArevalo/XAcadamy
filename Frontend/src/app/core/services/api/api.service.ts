@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { lastValueFrom, Observable } from "rxjs";
-import { take, tap } from 'rxjs/operators';
+import {  lastValueFrom, Observable } from "rxjs";
+import { take } from 'rxjs/operators';
 import { AuthService } from '../auth/auth.service';
 import { environment } from '../../../../environments/environment';
 
@@ -27,6 +27,7 @@ export class ApiService {
   private urlSchedulesCreate = environment.apiUrl + 'schedules/create';
   private urlSchedulesSet = environment.apiUrl + 'schedules/update';
   private urlSchedulesDelete = environment.apiUrl + 'schedules/delete';
+  private urlReservationsClubs = environment.apiUrl + 'reservations/list-manager';
 
 
   constructor(private http: HttpClient  ) {}
@@ -132,5 +133,17 @@ export class ApiService {
   deleteSchedules(id: number): Observable<any> {
     return this.http.delete(this.urlSchedulesDelete+`/${id}`, {  headers: this.getAuthHeaders()});
   }
+
+  //----------------------------
+  // Reservations Clubs
+  //----------------------------
+
+  getReservationsClubs(query: any): Observable<any> {
+    console.log(query);
+    return this.http.get(this.urlReservationsClubs+`?day=${query}`, { headers: this.getAuthHeaders() });
+  }
+  
+  
+
 }
 
