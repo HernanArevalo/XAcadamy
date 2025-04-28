@@ -7,6 +7,7 @@ import { ReservationsListComponent } from './views/reservations/reservations-lis
 import { ReservationsSearchComponent } from './views/reservations/reservations-search/reservations-search.component';
 import { CanchasComponent } from './views/canchas/canchas.component';
 import { MiClubComponent } from './views/mi-club/mi-club.component';
+import { ReservasClubComponent } from './views/reservas-club/reservas-club.component';
 
 export const routes: Routes = [
 
@@ -41,6 +42,11 @@ export const routes: Routes = [
  {
   path: 'miclub',
   component: MiClubComponent,
+  canActivate: [authGuard]
+ },
+ {
+  path: 'reservas-club',
+  component: ReservasClubComponent,
   canActivate: [authGuard]
  },
   {
