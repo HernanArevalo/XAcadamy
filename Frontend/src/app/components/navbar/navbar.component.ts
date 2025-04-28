@@ -1,9 +1,8 @@
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
-import {MatIconModule} from '@angular/material/icon';
+import { Component, ElementRef, HostListener, ViewChild, inject } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '@/core/services';
 import { Router } from '@angular/router';
-import Swal from 'sweetalert2';
 import { AlertasService } from '@/core/services/alertas/alertas.service';
 
 @Component({
@@ -14,38 +13,57 @@ import { AlertasService } from '@/core/services/alertas/alertas.service';
   styleUrl: './navbar.component.css'
 })
 export class NavbarComponent {
-  @ViewChild('toggle') toggle!: ElementRef<HTMLInputElement>;
+  @ViewChild('toggle', { static: false }) toggle!: ElementRef<HTMLInputElement>;
   private authService = inject(AuthService);
   private router = inject(Router);
   private alertasService = inject(AlertasService);
 
-  isLogged(): boolean {
-    return this.authService.isLogged()};
-  getUsername(): string | null {return this.authService.getUsername()};
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event): void {
+    const targetElement = event.target as HTMLElement;
 
+    if (this.toggle?.nativeElement.checked && !this.isClickInsideDropdown(targetElement)) {
+      this.toggle.nativeElement.checked = false;
+    }
+  }
+
+  private isClickInsideDropdown(target: HTMLElement): boolean {
+    const dropdownElement = this.toggle.nativeElement.closest('.dropdown');
+    return dropdownElement?.contains(target) ?? false;
+  }
+
+  isLogged(): boolean {
+    return this.authService.isLogged();
+  }
+
+  getUsername(): string | null {
+    return this.authService.getUsername();
+  }
 
   click_logout(): void {
     this.alertasService.confirmLogout().then((result) => {
       if (result.isConfirmed) {
         this.authService.logout();
-        if (this.toggle?.nativeElement?.checked) {
-          this.toggle.nativeElement.checked = false;
-        }
-        this.alertasService.success('Hasta pronto', 'Su sesión ha finalizado.')
+        this.toggleMenuOff();
+        this.alertasService.success('Hasta pronto', 'Su sesión ha finalizado.');
         this.router.navigate(['/session']);
       }
     });
   }
 
-  isAdmin(){
-    const res = this.authService.getUserData()
-    if(res && res.role_id == 30){
-      return true
-    };
-    return false
+  isAdmin(): boolean {
+    const res = this.authService.getUserData();
+    return res && res.role_id == 30;
   }
 
-  navigate(route: string):void{
+  navigate(route: string): void {
+    this.toggleMenuOff();
     this.router.navigate([route]);
+  }
+
+  private toggleMenuOff(): void {
+    if (this.toggle?.nativeElement.checked) {
+      this.toggle.nativeElement.checked = false;
+    }
   }
 }
