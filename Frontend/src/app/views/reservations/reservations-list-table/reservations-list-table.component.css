@@ -43,15 +43,18 @@
 
   .button{
     border-radius: 5px;
-    background-color: var(--light-orange) !important;
-    color: black !important;
     font-size: 17px;
     font-weight: 500;
     max-width: 100%;
     cursor: pointer;
     transition: all 0.3s;
+    color: var(--red);
+    border: 1px solid var(--red);
+    background-color: var(--beige);
+    box-shadow: none;
   }
 
   .button:hover:enabled {
-    background-color: var(--orange) !important;
+    background-color: var(--orange);
+    color: var(--green);
   }
