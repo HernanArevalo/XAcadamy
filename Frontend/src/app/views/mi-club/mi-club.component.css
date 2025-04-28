@@ -1,4 +1,12 @@
 h1{
     text-align: center;
-    font-size: 100px;
+}
+
+.separador {
+  margin: 0 5px;
+  display: flex;
+  text-align: center;
+  width: 70% ;
+  margin: 2rem auto;
+  background: rgb(253, 213, 139) ;
 }

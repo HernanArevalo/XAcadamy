@@ -24,7 +24,7 @@ export class CanchasComponent  {
   canchas:Court[] = [];
   editIndex: number | null = null;
   submitted: boolean = false;
-
+  exp = false;
 
   constructor( private apiService: ApiService, private authService: AuthService, private alertasService: AlertasService) {
     this.canchaForm = new FormGroup({
@@ -129,6 +129,9 @@ export class CanchasComponent  {
     });
   }
 
+  expandir() {
+    this.exp = !this.exp;
+  }
 
   }
 
