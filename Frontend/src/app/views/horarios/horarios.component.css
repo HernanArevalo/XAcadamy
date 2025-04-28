@@ -9,7 +9,7 @@
   h1 {
     display: flex;
     justify-content: left;
-    align-items: left;
+    align-items: center;
     margin-bottom: 20px;
     color: var(--light-green);
   }
