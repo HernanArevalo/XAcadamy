@@ -38,6 +38,8 @@ export class HorariosComponent {
   horarios: any[] = [];
   horariosPorAgregar: { slot_start: string; slot_end: string }[] = [];
   dataSource = new MatTableDataSource(this.horariosPorAgregar);
+  exp = false;
+
   constructor(
     private apiService: ApiService,
     private authService: AuthService,
@@ -164,5 +166,9 @@ export class HorariosComponent {
         this.alertasService.error('¡Error!', 'No se pudo eliminar el horario.');
       },
     });
+  }
+
+  expandir() {
+    this.exp = !this.exp;
   }
 }

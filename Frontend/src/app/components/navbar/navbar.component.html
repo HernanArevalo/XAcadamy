@@ -20,10 +20,6 @@
         <mat-icon>sports_tennis</mat-icon>
         <span class="detalle-menu">Mi club</span>
       </a>
-      <a *ngIf="isAdmin()" (click)="navigate('/reservas-club')" class="boton-menu-material">
-        <mat-icon>event</mat-icon>
-        <span class="detalle-menu">Reservas</span>
-      </a>
       <a (click)="navigate('/reservations/list')" class="boton-menu-material">
         <mat-icon>event</mat-icon>
         <span class="detalle-menu">Mis Turnos</span>
@@ -32,7 +28,7 @@
         <mat-icon>add</mat-icon>
         <span class="detalle-menu">Reservar</span>
       </a>
-      
+
       <a (click)="click_logout()" class="boton-menu-material">
         <mat-icon>logout</mat-icon>
         <span class="detalle-menu">Cerrar Sesión</span>

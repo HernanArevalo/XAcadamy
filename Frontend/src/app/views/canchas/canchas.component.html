@@ -1,114 +1,123 @@
 <div class="wrapper">
-  <h1>Gestion de canchas</h1>
-  <h2>Crea una Cancha: </h2>
-  <mat-card>
-    
-    <form [formGroup]="canchaForm" (ngSubmit)="guardarCancha()">
-      <mat-form-field class="full-width">
-        <input
-          matInput
-          name="name"
-          placeholder="Nombre de la cancha"
-          formControlName="name"
-        />
-        <mat-error *ngIf="canchaForm.get('name')?.hasError('required') && canchaForm.get('name')?.touched">
-          El nombre es obligatorio
+
+  <h1 (click)="expandir()" style="cursor: pointer;">
+    Gestión de canchas
+    <mat-icon>{{ exp ? 'expand_less' : 'expand_more' }}</mat-icon>
+  </h1>
+
+  <div *ngIf="exp" class="expandido">
+
+    <mat-card class="mt-4">
+      <h2>Mis canchas:</h2>
+      <table mat-table [dataSource]="canchas" class="mat-elevation-z8">
+        <!-- Nombre -->
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>NOMBRE</th>
+          <td mat-cell *matCellDef="let cancha">{{ cancha.name }}</td>
+        </ng-container>
+
+        <!-- Precio -->
+        <ng-container matColumnDef="precio">
+          <th mat-header-cell *matHeaderCellDef>PRECIO</th>
+          <td mat-cell *matCellDef="let cancha">{{ cancha.price | currency }}</td>
+        </ng-container>
+
+        <!-- Acciones -->
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>ACCIONES</th>
+          <td mat-cell *matCellDef="let cancha; let i = index">
+            <button mat-icon-button class="icon-button" color="accent" (click)="editarCancha(i)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button class="icon-button" color="warn" (click)="eliminarCancha(i)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Filas -->
+        <tr
+          mat-header-row
+          *matHeaderRowDef="['nombre', 'precio', 'acciones']"
+        ></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: ['nombre', 'precio', 'acciones']"
+        ></tr>
+      </table>
+    </mat-card>
+
+    <!-- Si estamos editando, mostramos el formulario de edición -->
+    <mat-card *ngIf="editIndex !== null">
+      <h2>Editar Cancha:</h2>
+      <form [formGroup]="editForm" (ngSubmit)="guardarEdicion()">
+        <mat-form-field class="full-width">
+          <input
+            matInput
+            name="name"
+            placeholder="Nombre de la cancha"
+            formControlName="name"
+          />
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <input
+            matInput
+            name="price"
+            placeholder="Precio"
+            formControlName="price"
+            type="number"
+          />
+        </mat-form-field>
+
+        <button mat-raised-button color="accent" type="submit" [disabled]="editForm.invalid">
+          Guardar Cambios
+        </button>
+        <button mat-button type="button" (click)="cancelarEdicion()">Cancelar</button>
+      </form>
+    </mat-card>
+
+    <mat-card>
+      <form [formGroup]="canchaForm" (ngSubmit)="guardarCancha()">
+        <h2>Añadir una Cancha: </h2>
+        <mat-form-field class="full-width">
+          <input
+            matInput
+            name="name"
+            placeholder="Nombre de la cancha"
+            formControlName="name"
+          />
+          <mat-error *ngIf="canchaForm.get('name')?.hasError('required') && canchaForm.get('name')?.touched">
+            El nombre es obligatorio
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <input
+            matInput
+            name="price"
+            placeholder="Precio"
+            formControlName="price"
+            type="number"
+          />
+          <mat-error *ngIf="canchaForm.get('price')?.hasError('required') && canchaForm.get('price')?.touched">
+            El precio es obligatorio
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button class="button" type="submit" [disabled]="canchaForm.invalid">
+          AGREGAR
+        </button>
+
+        <!-- Mensaje de error global si el formulario no es válido -->
+        <mat-error *ngIf="canchaForm.invalid && (canchaForm.touched || submitted)">
+          Por favor, complete todos los campos obligatorios
         </mat-error>
-      </mat-form-field>
-  
-      <mat-form-field class="full-width">
-        <input
-          matInput
-          name="price"
-          placeholder="Precio"
-          formControlName="price"
-          type="number"
-        />
-        <mat-error *ngIf="canchaForm.get('price')?.hasError('required') && canchaForm.get('price')?.touched">
-          El precio es obligatorio
-        </mat-error>
-      </mat-form-field>
-  
-      <!-- Mensaje de error global si el formulario no es válido -->
-      <mat-error *ngIf="canchaForm.invalid && (canchaForm.touched || submitted)">
-        Por favor, complete todos los campos obligatorios
-      </mat-error>
-  
-      <button mat-raised-button color="primary" type="submit" [disabled]="canchaForm.invalid">
-        Agregar
-      </button>
-    </form>
-  </mat-card>
- 
-   <!-- Si estamos editando, mostramos el formulario de edición -->
-   <mat-card *ngIf="editIndex !== null">
-    <h2>Editar Cancha</h2>
-    <form [formGroup]="editForm" (ngSubmit)="guardarEdicion()">
-      <mat-form-field class="full-width">
-        <input
-          matInput
-          name="name"
-          placeholder="Nombre de la cancha"
-          formControlName="name"
-        />
-      </mat-form-field>
 
-      <mat-form-field class="full-width">
-        <input
-          matInput
-          name="price"
-          placeholder="Precio"
-          formControlName="price"
-          type="number"
-        />
-      </mat-form-field>
+      </form>
+    </mat-card>
 
-      <button mat-raised-button color="accent" type="submit" [disabled]="editForm.invalid">
-        Guardar Cambios
-      </button>
-      <button mat-button type="button" (click)="cancelarEdicion()">Cancelar</button>
-    </form>
-  </mat-card>
-  <h2>Mis canchas:</h2>
-  <mat-card class="mt-4">
-    
-    <table mat-table [dataSource]="canchas" class="mat-elevation-z8">
-      <!-- Nombre -->
-      <ng-container matColumnDef="nombre">
-        <th mat-header-cell *matHeaderCellDef>NOMBRE</th>
-        <td mat-cell *matCellDef="let cancha">{{ cancha.name }}</td>
-      </ng-container>
 
-      <!-- Precio -->
-      <ng-container matColumnDef="precio">
-        <th mat-header-cell *matHeaderCellDef>PRECIO</th>
-        <td mat-cell *matCellDef="let cancha">{{ cancha.price | currency }}</td>
-      </ng-container>
-  
-      <!-- Acciones -->
-      <ng-container matColumnDef="acciones">
-        <th mat-header-cell *matHeaderCellDef>ACCIONES</th>
-        <td mat-cell *matCellDef="let cancha; let i = index">
-          <button mat-icon-button class="icon-button" color="accent" (click)="editarCancha(i)">
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button mat-icon-button class="icon-button" color="warn" (click)="eliminarCancha(i)">
-            <mat-icon>delete</mat-icon>
-          </button>
-        </td>
-      </ng-container>
-
-      <!-- Filas -->
-      <tr
-        mat-header-row
-        *matHeaderRowDef="['nombre', 'precio', 'acciones']"
-      ></tr>
-      <tr
-        mat-row
-        *matRowDef="let row; columns: ['nombre', 'precio', 'acciones']"
-      ></tr>
-    </table>
-  </mat-card>
-
+  </div>
 </div>
 
