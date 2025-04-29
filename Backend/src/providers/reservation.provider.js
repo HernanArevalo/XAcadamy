@@ -1,4 +1,4 @@
-const {Reservation, User, Schedule} = require("../models");
+const {Reservation, User, Schedule, Court} = require("../models");
 
 const createReservation = async (data) => {
   const newElement = await Reservation.create(data) 
@@ -13,6 +13,9 @@ const findReservationByClubManager = async (clubId) => {
   const reservations = await Reservation.findAll({
     where: { club_id: clubId },
     include: [
+      {
+        model: Court
+      },
       {
         model: User,
         attributes: ["id", "firstname", "lastname", "email", "phone"]
