@@ -57,6 +57,7 @@ app.get("/protected", isAuthenticated, (req, res) => {
 
 app.use('/sessions', routes.sessions);
 app.use('/reservations',isAuthenticated, routes.reservations);
+app.use('/payments', routes.payments);
 
 
 // Las siguientes rutas estan sin authenticar para facilitar el desarrollo 
