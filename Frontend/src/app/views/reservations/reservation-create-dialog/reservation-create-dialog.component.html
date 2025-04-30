@@ -1,15 +1,51 @@
 <div class="contenedor">
   <h3 mat-dialog-title>¿Confirma su reserva?</h3>
   <hr />
+
   <mat-dialog-content class="datos">
-    <p>Cancha: {{data.court_name}}</p>
-    <p>Dia: {{data.day | date:'dd/MM/yyyy' }}</p>
-    <p>Horario: {{formatSchedule(data.slot_start)}}hs - {{formatSchedule(data.slot_end)}}hs</p>
+    <p>Cancha: {{ data.court_name }}</p>
+    <p>Día: {{ data.day | date: 'dd/MM/yyyy' }}</p>
+    <p>Horario: {{ formatSchedule(data.slot_start) }}hs - {{ formatSchedule(data.slot_end) }}hs</p>
+
+    <hr />
+
+    <form [formGroup]="paymentForm" class="payment-form" autocomplete="off">
+      <h4 class="card-data-title">Datos de la tarjeta</h4>
+
+      <div class="form-field">
+        <label for="cardName">Nombre en la tarjeta</label>
+        <input id="cardName" formControlName="cardName" type="text" (input)="onCardNameInput($event)" placeholder='AAAA' required/>
+      </div>
+      
+      <div class="form-field">
+        <label for="cardNumber">Número de tarjeta</label>
+        <input id="cardNumber" formControlName="cardNumber" type="text" maxlength="19" (input)="onCardNumberInput($event)" placeholder='0000 0000 0000 0000' required/>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-field small">
+          <label for="expirationMonth">Mes</label>
+          <input id="expirationMonth" formControlName="expirationMonth" type="text" maxlength="2" size='2' (input)="onMonthInput($event)" placeholder='12' required/>
+        </div>
+      
+        <div class="form-field small">
+          <label for="expirationYear">Año</label>
+          <input id="expirationYear" formControlName="expirationYear" type="text" maxlength="2" size='2' (input)="onYearInput($event)" placeholder='25' required/>
+        </div>
+      
+        <div class="form-field small">
+          <label for="securityCode">CVV</label>
+          <input id="securityCode" formControlName="securityCode" type="text" maxlength="3" size='3' (input)="onCVVInput($event)" placeholder='111' required/>
+        </div>
+      </div>
+      
+    </form>
+    <p>*Estos datos van a ser utilizados por el Club a la hora de abonar la cancha.</p>
   </mat-dialog-content>
   <hr />
-  <mat-dialog-actions class="opciones" >
-      <button mat-button class="button" (click)="close()">Cancelar</button>
-      <button mat-button class="button"  cdkFocusInitial (click)="save()">Confirmar</button>
+
+  <mat-dialog-actions class="opciones">
+    <button class="cancel-button" mat-button (click)="close()">Cancelar</button>
+    <button class="accept-button" mat-button cdkFocusInitial (click)="save()">Confirmar</button>
   </mat-dialog-actions>
 </div>
-
