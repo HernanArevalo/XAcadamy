@@ -19,8 +19,7 @@ export class ApiService {
   private urlCourtSet = environment.apiUrl + 'courts/update';
   private urlPaymentsCreate = environment.apiUrl + 'payments/create';
   private urlPlayers = environment.apiUrl + 'players';
-  private urlReservationsClubs =
-    environment.apiUrl + 'reservations/list-manager';
+  private urlReservationsClubs = environment.apiUrl + 'reservations/list-manager';
   private urlReservationsCreate = environment.apiUrl + 'reservations/create';
   private urlReservationsDelete = environment.apiUrl + 'reservations/delete';
   private urlReservationsList = environment.apiUrl + 'reservations/list';
@@ -30,7 +29,7 @@ export class ApiService {
   private urlSchedulesDelete = environment.apiUrl + 'schedules/delete';
   private urlSchedulesSet = environment.apiUrl + 'schedules/update';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient)   {}
 
   private getAuthHeaders(): { [header: string]: string } {
     const token = this.authService.getToken();
